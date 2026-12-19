@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { auth, googleAuthProvider } from '../lib/firebase';
 import { isStaffOrAdminProfile } from '../shared/storeConfig';
@@ -30,9 +30,19 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+async function parseJsonSafe(res: Response): Promise<any> {
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    return null;
+  }
+  return await res.json().catch(() => null);
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [localToken, setLocalToken] = useState<string | null>(null);
+  const localTokenRef = useRef<string | null>(null);
+  localTokenRef.current = localToken;
   const [profile, setProfile] = useState<AdminProfile | null>(null);
   const [settings, setSettings] = useState<StoreSettingsData | null>(null);
   const [exchangeRate, setExchangeRate] = useState<number>(4100);
@@ -43,16 +53,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const res = await fetch('/api/auth/me', {
       headers: { Authorization: `Bearer ${token}` },
     });
+    const body = await parseJsonSafe(res);
     if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(body.error || 'Failed to verify account session.');
+      throw new Error(
+        body?.error ||
+          (body === null
+            ? 'Server returned an unexpected non-JSON response from /api/auth/me.'
+            : 'Failed to verify account session.')
+      );
     }
-    const data = await res.json();
-    setProfile(data.profile);
-    setSettings(data.settings);
-    setExchangeRate(data.exchangeRate || 4100);
+    if (!body?.profile) {
+      throw new Error('Server returned an unexpected non-JSON response from /api/auth/me.');
+    }
+    setProfile(body.profile);
+    setSettings(body.settings);
+    setExchangeRate(body.exchangeRate || 4100);
     setAuthError(null);
-    return data.profile as AdminProfile;
+    return body.profile as AdminProfile;
   }, []);
 
   const loadAuthenticatedProfile = useCallback(
@@ -76,12 +93,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setLocalToken(null);
         await loadAuthenticatedProfile(user);
       } else {
-        setProfile((prev) => (localToken ? prev : null));
+        setProfile((prev) => (localTokenRef.current ? prev : null));
       }
       setLoading(false);
     });
     return () => unsub();
-  }, [loadAuthenticatedProfile, localToken]);
+  }, [loadAuthenticatedProfile]);
 
   const signInWithGoogle = async (): Promise<AdminProfile | null> => {
     setAuthError(null);
@@ -106,7 +123,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json().catch(() => ({}));
+      const data = await parseJsonSafe(res);
+      if (!data) {
+        throw new Error('Auth API did not return JSON. Ensure the Node backend is running and /api/* is proxied.');
+      }
       if (!res.ok || !data.token) {
         throw new Error(data.error || 'Invalid email or password.');
       }
@@ -132,7 +152,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(input),
       });
-      const data = await res.json().catch(() => ({}));
+      const data = await parseJsonSafe(res);
+      if (!data) {
+        throw new Error('Auth API did not return JSON. Ensure the Node backend is running and /api/* is proxied.');
+      }
       if (!res.ok || !data.token) {
         throw new Error(data.error || 'Could not create account.');
       }
