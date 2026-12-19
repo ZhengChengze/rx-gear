@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel PC Hardware",
+  "description": "Production PC Hardware Inventory, POS, Currency & E-Commerce Management System with shared PostgreSQL database, real-time stock sync, and admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

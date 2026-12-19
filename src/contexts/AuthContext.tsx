@@ -1,0 +1,217 @@
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
+import { auth, googleAuthProvider } from '../lib/firebase';
+import { isStaffOrAdminProfile } from '../shared/storeConfig';
+import { AdminProfile, StoreSettingsData } from '../types/catalog';
+
+interface RegisterCustomerInput {
+  fullName: string;
+  email: string;
+  password: string;
+  phone?: string;
+}
+
+interface AuthContextValue {
+  firebaseUser: User | null;
+  profile: AdminProfile | null;
+  isStaff: boolean;
+  loading: boolean;
+  authError: string | null;
+  settings: StoreSettingsData | null;
+  exchangeRate: number;
+  signInWithGoogle: () => Promise<AdminProfile | null>;
+  signInWithCredentials: (email: string, password: string) => Promise<AdminProfile>;
+  registerCustomer: (input: RegisterCustomerInput) => Promise<AdminProfile>;
+  logout: () => Promise<void>;
+  getToken: () => Promise<string | null>;
+  refreshProfile: () => Promise<void>;
+  hasPermission: (key: string) => boolean;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [localToken, setLocalToken] = useState<string | null>(null);
+  const [profile, setProfile] = useState<AdminProfile | null>(null);
+  const [settings, setSettings] = useState<StoreSettingsData | null>(null);
+  const [exchangeRate, setExchangeRate] = useState<number>(4100);
+  const [loading, setLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  const loadProfileByToken = useCallback(async (token: string): Promise<AdminProfile> => {
+    const res = await fetch('/api/auth/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.error || 'Failed to verify account session.');
+    }
+    const data = await res.json();
+    setProfile(data.profile);
+    setSettings(data.settings);
+    setExchangeRate(data.exchangeRate || 4100);
+    setAuthError(null);
+    return data.profile as AdminProfile;
+  }, []);
+
+  const loadAuthenticatedProfile = useCallback(
+    async (user: User): Promise<AdminProfile | null> => {
+      try {
+        const token = await user.getIdToken();
+        return await loadProfileByToken(token);
+      } catch (err: any) {
+        setAuthError(err.message || 'Authentication verification failed.');
+        setProfile(null);
+        return null;
+      }
+    },
+    [loadProfileByToken]
+  );
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, async (user) => {
+      setFirebaseUser(user);
+      if (user) {
+        setLocalToken(null);
+        await loadAuthenticatedProfile(user);
+      } else {
+        setProfile((prev) => (localToken ? prev : null));
+      }
+      setLoading(false);
+    });
+    return () => unsub();
+  }, [loadAuthenticatedProfile, localToken]);
+
+  const signInWithGoogle = async (): Promise<AdminProfile | null> => {
+    setAuthError(null);
+    try {
+      const cred = await signInWithPopup(auth, googleAuthProvider);
+      setLocalToken(null);
+      return await loadAuthenticatedProfile(cred.user);
+    } catch (err: any) {
+      setAuthError(err.message || 'Google sign-in was cancelled or failed.');
+      return null;
+    }
+  };
+
+  const signInWithCredentials = async (
+    email: string,
+    password: string
+  ): Promise<AdminProfile> => {
+    setAuthError(null);
+    try {
+      const res = await fetch('/api/auth/local-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.token) {
+        throw new Error(data.error || 'Invalid email or password.');
+      }
+      setLocalToken(data.token);
+      setProfile(data.profile);
+      setSettings(data.settings);
+      setExchangeRate(data.exchangeRate || 4100);
+      setAuthError(null);
+      return data.profile as AdminProfile;
+    } catch (err: any) {
+      setAuthError(err.message || 'Sign-in failed.');
+      throw err;
+    }
+  };
+
+  const registerCustomer = async (
+    input: RegisterCustomerInput
+  ): Promise<AdminProfile> => {
+    setAuthError(null);
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.token) {
+        throw new Error(data.error || 'Could not create account.');
+      }
+      setLocalToken(data.token);
+      setProfile(data.profile);
+      setSettings(data.settings);
+      setExchangeRate(data.exchangeRate || 4100);
+      setAuthError(null);
+      return data.profile as AdminProfile;
+    } catch (err: any) {
+      setAuthError(err.message || 'Account registration failed.');
+      throw err;
+    }
+  };
+
+  const logout = async () => {
+    setLocalToken(null);
+    setProfile(null);
+    setFirebaseUser(null);
+    setAuthError(null);
+    if (auth.currentUser) {
+      await signOut(auth);
+    }
+  };
+
+  const getToken = useCallback(async () => {
+    if (localToken) return localToken;
+    if (!auth.currentUser) return null;
+    return await auth.currentUser.getIdToken();
+  }, [localToken]);
+
+  const refreshProfile = useCallback(async () => {
+    if (localToken) {
+      await loadProfileByToken(localToken);
+    } else if (auth.currentUser) {
+      await loadAuthenticatedProfile(auth.currentUser);
+    }
+  }, [localToken, loadProfileByToken, loadAuthenticatedProfile]);
+
+  const isStaff = Boolean(
+    profile && isStaffOrAdminProfile(profile.roles, profile.permissions)
+  );
+
+  const hasPermission = useCallback(
+    (key: string) => {
+      if (!profile) return false;
+      return (
+        profile.roles.includes('Super Admin') || profile.permissions.includes(key)
+      );
+    },
+    [profile]
+  );
+
+  return (
+    <AuthContext.Provider
+      value={{
+        firebaseUser,
+        profile,
+        isStaff,
+        loading,
+        authError,
+        settings,
+        exchangeRate,
+        signInWithGoogle,
+        signInWithCredentials,
+        registerCustomer,
+        logout,
+        getToken,
+        refreshProfile,
+        hasPermission,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAdminAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAdminAuth must be used inside AuthProvider');
+  return ctx;
+}
