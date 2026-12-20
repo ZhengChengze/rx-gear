@@ -17,7 +17,7 @@
 			"database_id": "c19d3674-d44e-43d9-b46f-f9bdf15182e5"
 		},
 		{
-			"binding": "rx_store",
+			"binding": "rx-gear-db",
 			"database_name": "rx-store",
 			"database_id": "bfdbdc40-3ae3-4d02-bb11-e0921391ce65",
 			"remote": true
