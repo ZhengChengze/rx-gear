@@ -67,15 +67,15 @@ export function SerialsWarrantiesView({
 
   if (mode === 'warranties') {
     return (
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-base font-bold text-slate-900">Hardware Warranty Registry</h2>
-          <span className="text-xs font-mono text-slate-500">{warranties.length} records</span>
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">Hardware Warranty Registry</h2>
+          <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{warranties.length} records</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">Product</th>
                 <th className="py-3 px-4 font-medium">Serial #</th>
                 <th className="py-3 px-4 font-medium">Duration</th>
@@ -84,18 +84,18 @@ export function SerialsWarrantiesView({
                 <th className="py-3 px-4 font-medium text-right">Update</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {warranties.map((w) => (
-                <tr key={w.id} className="h-11 hover:bg-slate-50">
-                  <td className="py-2 px-4 font-semibold text-slate-900">{w.productName}</td>
-                  <td className="py-2 px-4 font-mono text-slate-600">
+                <tr key={w.id} className="h-11 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                  <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-50">{w.productName}</td>
+                  <td className="py-2 px-4 font-mono text-slate-600 dark:text-slate-300">
                     {w.serialNumber || 'Unserialized'}
                   </td>
                   <td className="py-2 px-4 font-mono">{w.durationMonths} mo</td>
-                  <td className="py-2 px-4 font-mono text-slate-600">
+                  <td className="py-2 px-4 font-mono text-slate-600 dark:text-slate-300">
                     {new Date(w.endDate).toLocaleDateString()}
                   </td>
-                  <td className="py-2 px-4 font-semibold capitalize text-slate-800">
+                  <td className="py-2 px-4 font-semibold capitalize text-slate-800 dark:text-slate-100">
                     {w.status}
                   </td>
                   <td className="py-2 px-4 text-right">
@@ -103,7 +103,7 @@ export function SerialsWarrantiesView({
                       <select
                         value={w.status}
                         onChange={(e) => handleUpdateWarranty(w.id, e.target.value)}
-                        className="px-2 py-1 border border-slate-300 rounded bg-white text-xs"
+                        className="px-2 py-1 border border-slate-300 dark:border-slate-700 rounded bg-white dark:bg-[#111827] text-xs"
                       >
                         <option value="active">active</option>
                         <option value="claimed">claimed</option>
@@ -126,14 +126,14 @@ export function SerialsWarrantiesView({
       {canManage && (
         <form
           onSubmit={handleRegisterSerial}
-          className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row gap-3 items-end"
+          className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row gap-3 items-end"
         >
           <div className="flex-1 w-full">
-            <label className="block text-xs font-medium text-slate-700 mb-1">Product</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Product</label>
             <select
               value={productId}
               onChange={(e) => setProductId(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
             >
               {products.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -143,7 +143,7 @@ export function SerialsWarrantiesView({
             </select>
           </div>
           <div className="flex-1 w-full">
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
               Serial Number *
             </label>
             <input
@@ -151,12 +151,12 @@ export function SerialsWarrantiesView({
               value={serialNumber}
               onChange={(e) => setSerialNumber(e.target.value)}
               placeholder="e.g. SN-RTX4080-99104"
-              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             Register Serial
@@ -170,10 +170,10 @@ export function SerialsWarrantiesView({
         </div>
       )}
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+            <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
               <th className="py-3 px-4 font-medium">Serial Number</th>
               <th className="py-3 px-4 font-medium">Product</th>
               <th className="py-3 px-4 font-medium">SKU</th>
@@ -181,16 +181,16 @@ export function SerialsWarrantiesView({
               <th className="py-3 px-4 font-medium">Notes</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {serials.map((s) => (
-              <tr key={s.id} className="h-11 hover:bg-slate-50">
-                <td className="py-2 px-4 font-mono font-semibold text-slate-900">
+              <tr key={s.id} className="h-11 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <td className="py-2 px-4 font-mono font-semibold text-slate-900 dark:text-slate-50">
                   {s.serialNumber}
                 </td>
-                <td className="py-2 px-4 text-slate-800">{s.productName}</td>
-                <td className="py-2 px-4 font-mono text-slate-500">{s.sku}</td>
+                <td className="py-2 px-4 text-slate-800 dark:text-slate-100">{s.productName}</td>
+                <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-400">{s.sku}</td>
                 <td className="py-2 px-4 font-mono font-semibold capitalize">{s.status}</td>
-                <td className="py-2 px-4 text-slate-500">{s.notes || '—'}</td>
+                <td className="py-2 px-4 text-slate-500 dark:text-slate-400">{s.notes || '—'}</td>
               </tr>
             ))}
           </tbody>

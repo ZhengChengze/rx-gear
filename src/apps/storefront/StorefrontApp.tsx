@@ -13,8 +13,16 @@ import {
   X,
 } from 'lucide-react';
 import { HardwareImage } from '../../components/HardwareImage';
+import { PreferencesControls } from '../../components/PreferencesControls';
 import { useAdminAuth } from '../../contexts/AuthContext';
+import { usePreferences } from '../../contexts/PreferencesContext';
 import { useRealtimeSync } from '../../hooks/useRealtimeSync';
+import {
+  translateCategory,
+  translateCondition,
+  translateDefaultCopy,
+  translateOrderStatus,
+} from '../../i18n/translations';
 import { apiUrl, nonJsonApiError, readJsonSafe } from '../../lib/api';
 import { CurrencyCode, formatCurrencyValue } from '../../shared/commerce';
 import {
@@ -44,6 +52,7 @@ type SortOption = 'newest' | 'price-asc' | 'price-desc' | 'popularity';
 
 export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
   const { profile, isStaff, logout, settings: authSettings } = useAdminAuth();
+  const { isDark, language, t } = usePreferences();
 
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -140,7 +149,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
     if (product.stockQuantity <= 0) return;
     if (!profile) {
       setPendingCartAdd({ product, qty });
-      setLoginReason('Please sign in or create an account before buying items in RX Gear.');
+      setLoginReason(t('cart.loginPromptAdd'));
       setLoginModalOpen(true);
       return;
     }
@@ -249,7 +258,13 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
     () => mergeStorefrontConfig(settings.storefrontConfig),
     [settings.storefrontConfig]
   );
-  const theme = useMemo(() => resolveStorefrontTheme(sfConfig.themeId), [sfConfig.themeId]);
+  const theme = useMemo(() => {
+    const adminTheme = resolveStorefrontTheme(sfConfig.themeId);
+    if (isDark) {
+      return adminTheme.isDark ? adminTheme : resolveStorefrontTheme('obsidian-dark');
+    }
+    return adminTheme.isDark ? resolveStorefrontTheme('clean-light') : adminTheme;
+  }, [sfConfig.themeId, isDark]);
   const tc = theme.classes;
 
   const visibleHeaderButtons = sfConfig.actionButtons.filter(
@@ -286,8 +301,8 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
 
   if (loading && !authSettings) {
     return (
-      <div className="min-h-screen bg-slate-950/5 flex items-center justify-center text-sm text-slate-500">
-        Loading {settings.storeName}...
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#090D16] flex items-center justify-center text-sm text-slate-500 dark:text-slate-400">
+        {t('common.loading', { name: settings.storeName })}
       </div>
     );
   }
@@ -296,7 +311,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
     <div data-theme={theme.id} className={`min-h-screen flex flex-col ${tc.pageBg}`}>
       {/* Strict 3-Zone Top Bar Contract */}
       <header className={`sticky top-0 z-30 backdrop-blur-sm border-b ${tc.headerBg}`}>
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-6">
           <a
             href="/"
             className={`text-base sm:text-lg font-bold tracking-tight whitespace-nowrap shrink-0 font-display ${tc.textPrimary}`}
@@ -304,7 +319,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
             {settings.storeName}
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium" aria-label="Primary">
             {visibleHeaderButtons.map((btn) => (
               <button
                 key={btn.id}
@@ -312,7 +327,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 onClick={() => executeActionButton(btn)}
                 className={`transition-colors whitespace-nowrap shrink-0 ${tc.navLink}`}
               >
-                {btn.label}
+                {translateDefaultCopy(language, btn.label)}
               </button>
             ))}
             {isStaff && (
@@ -321,25 +336,28 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 onClick={onNavigateAdmin}
                 className={`transition-colors whitespace-nowrap shrink-0 font-semibold ${tc.accentText} hover:underline`}
               >
-                Admin Portal
+                {t('nav.adminPortal')}
               </button>
             )}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <PreferencesControls compact displayClass="inline-flex sm:hidden" />
+            <PreferencesControls displayClass="hidden sm:inline-flex" />
+
             {!profile ? (
               <button
                 type="button"
                 onClick={() => openLoginPrompt()}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${tc.secondaryBtn}`}
+                className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${tc.secondaryBtn}`}
               >
                 <LogIn className="w-3.5 h-3.5" />
-                <span>Login</span>
+                <span>{t('nav.login')}</span>
               </button>
             ) : (
-              <div className="hidden sm:flex items-center gap-2">
+              <div className="hidden md:flex items-center gap-2">
                 <span
-                  className={`text-xs font-medium max-w-[130px] truncate ${tc.textSecondary}`}
+                  className={`text-xs font-medium max-w-[120px] truncate ${tc.textSecondary}`}
                   title={profile.email}
                 >
                   {profile.fullName}
@@ -347,11 +365,11 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 <button
                   type="button"
                   onClick={() => logout()}
-                  aria-label="Logout"
+                  aria-label={t('nav.logout')}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${tc.secondaryBtn}`}
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Logout</span>
+                  <span>{t('nav.logout')}</span>
                 </button>
               </div>
             )}
@@ -359,18 +377,20 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${tc.primaryBtn}`}
+              aria-label={t('nav.cart', { count: totalCartUnits })}
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${tc.primaryBtn}`}
             >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Cart ({totalCartUnits})</span>
+              <ShoppingBag className="w-4 h-4 shrink-0" />
+              <span className="sm:hidden font-mono tabular-nums">{totalCartUnits}</span>
+              <span className="hidden sm:inline">{t('nav.cart', { count: totalCartUnits })}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
-              aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={mobileNavOpen ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-expanded={mobileNavOpen}
-              className={`md:hidden p-2 rounded-lg transition-colors ${tc.secondaryBtn}`}
+              className={`lg:hidden p-1.5 sm:p-2 rounded-lg transition-colors ${tc.secondaryBtn}`}
             >
               {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -380,7 +400,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
         {mobileNavOpen && (
           <nav
             aria-label="Mobile navigation"
-            className={`md:hidden border-t px-4 py-3 flex flex-col gap-2 text-sm font-medium ${tc.surfaceBg}`}
+            className={`lg:hidden border-t px-4 py-3 flex flex-col gap-2 text-sm font-medium ${tc.surfaceBg}`}
           >
             {visibleHeaderButtons.map((btn) => (
               <button
@@ -389,7 +409,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 onClick={() => executeActionButton(btn)}
                 className={`py-1.5 text-left ${tc.navLink}`}
               >
-                {btn.label}
+                {translateDefaultCopy(language, btn.label)}
               </button>
             ))}
             {isStaff && (
@@ -401,7 +421,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 }}
                 className={`py-1.5 text-left font-semibold ${tc.accentText}`}
               >
-                Admin Portal
+                {t('nav.adminPortal')}
               </button>
             )}
             {!profile ? (
@@ -413,7 +433,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 }}
                 className={`py-1.5 text-left font-semibold ${tc.textPrimary}`}
               >
-                Login / Create Account
+                {t('nav.loginOrCreate')}
               </button>
             ) : (
               <button
@@ -424,9 +444,12 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 }}
                 className={`py-1.5 text-left ${tc.navLink}`}
               >
-                Logout ({profile.fullName})
+                {t('nav.logout')} ({profile.fullName})
               </button>
             )}
+            <div className={`pt-2 mt-1 border-t flex items-center justify-between ${tc.divider}`}>
+              <PreferencesControls />
+            </div>
           </nav>
         )}
       </header>
@@ -437,15 +460,19 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
           <div className="max-w-[1280px] mx-auto px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <div className={`text-xs font-medium tracking-wide ${tc.textMuted}`}>
-                {sfConfig.heroEyebrow}
+                {translateDefaultCopy(language, sfConfig.heroEyebrow)}
               </div>
               <h1
-                className={`text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-balance ${tc.textPrimary}`}
+                className={`font-bold tracking-tight ${
+                  language === 'km'
+                    ? 'text-[1.65rem] sm:text-[2.15rem] lg:text-[2.5rem] leading-[1.42]'
+                    : 'text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-balance'
+                } ${tc.textPrimary}`}
               >
-                {sfConfig.heroTitle}
+                {translateDefaultCopy(language, sfConfig.heroTitle)}
               </h1>
               <p className={`text-base max-w-xl leading-relaxed ${tc.textSecondary}`}>
-                {sfConfig.heroSubtitle || settings.tagline}
+                {translateDefaultCopy(language, sfConfig.heroSubtitle || settings.tagline || '')}
               </p>
 
               {visibleHeroButtons.length > 0 && (
@@ -465,7 +492,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                         className={cls}
                       >
                         {btn.actionType === 'compatibility' && <Cpu className="w-4 h-4" />}
-                        <span>{btn.label}</span>
+                        <span>{translateDefaultCopy(language, btn.label)}</span>
                         {btn.variant === 'primary' && <ArrowRight className="w-4 h-4" />}
                       </button>
                     );
@@ -478,7 +505,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
               <div className={`h-full min-h-[280px] rounded-xl overflow-hidden border ${tc.border} bg-slate-900`}>
                 <HardwareImage
                   src={sfConfig.heroImageUrl}
-                  alt={sfConfig.heroTitle}
+                  alt={translateDefaultCopy(language, sfConfig.heroTitle)}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -530,9 +557,9 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
         {/* Section 2: Category Directory Strip */}
         <section id="categories" className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-12 pb-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className={`text-lg font-bold ${tc.textPrimary}`}>Browse by Component</h2>
+            <h2 className={`text-lg font-bold ${tc.textPrimary}`}>{t('categories.heading')}</h2>
             <span className={`text-xs font-mono ${tc.textMuted}`}>
-              {categories.length} hardware categories
+              {t('categories.count', { count: categories.length })}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -546,7 +573,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 selectedCategory === 'all' ? tc.chipActive : tc.chipInactive
               }`}
             >
-              All Components
+              {t('categories.all')}
             </button>
             {categories.map((cat) => (
               <button
@@ -560,7 +587,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                   selectedCategory === cat.slug ? tc.chipActive : tc.chipInactive
                 }`}
               >
-                {cat.name}
+                {translateCategory(language, cat.slug, cat.name)}
               </button>
             ))}
           </div>
@@ -574,11 +601,11 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
               <div className={`flex items-center gap-1 p-1 rounded-lg overflow-x-auto max-w-full ${tc.tabContainer}`}>
                 {(
                   [
-                    ['all', 'All Hardware'],
-                    ['featured', 'Featured'],
-                    ['latest', 'Latest'],
-                    ['best-selling', 'Best-Selling'],
-                    ['offers', 'Special Offers'],
+                    ['all', t('tab.all')],
+                    ['featured', t('tab.featured')],
+                    ['latest', t('tab.latest')],
+                    ['best-selling', t('tab.bestSelling')],
+                    ['offers', t('tab.offers')],
                   ] as const
                 ).map(([tabKey, label]) => (
                   <button
@@ -628,8 +655,8 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by product name, SKU, or model..."
-                  aria-label="Search hardware catalog"
+                  placeholder={t('filter.searchPlaceholder')}
+                  aria-label={t('filter.searchPlaceholder')}
                   className={`w-full pl-9 pr-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 ${tc.input}`}
                 />
               </div>
@@ -637,10 +664,10 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
               <select
                 value={selectedBrand}
                 onChange={(e) => setSelectedBrand(e.target.value)}
-                aria-label="Filter by brand"
+                aria-label={t('filter.allBrands')}
                 className={`px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 ${tc.input}`}
               >
-                <option value="all">All Brands</option>
+                <option value="all">{t('filter.allBrands')}</option>
                 {brands.map((b) => (
                   <option key={b.id} value={b.slug}>
                     {b.name}
@@ -651,14 +678,14 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
               <select
                 value={selectedCondition}
                 onChange={(e) => setSelectedCondition(e.target.value)}
-                aria-label="Filter by condition"
+                aria-label={t('filter.allConditions')}
                 className={`px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 ${tc.input}`}
               >
-                <option value="all">All Conditions</option>
-                <option value="Brand New">Brand New</option>
-                <option value="Open Box">Open Box</option>
-                <option value="Refurbished">Refurbished</option>
-                <option value="Used">Used</option>
+                <option value="all">{t('filter.allConditions')}</option>
+                <option value="Brand New">{translateCondition(language, 'Brand New')}</option>
+                <option value="Open Box">{translateCondition(language, 'Open Box')}</option>
+                <option value="Refurbished">{translateCondition(language, 'Refurbished')}</option>
+                <option value="Used">{translateCondition(language, 'Used')}</option>
               </select>
 
               <input
@@ -666,8 +693,8 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 min={0}
                 value={maxPriceUsd}
                 onChange={(e) => setMaxPriceUsd(e.target.value)}
-                placeholder="Max Price (USD)"
-                aria-label="Maximum price in USD"
+                placeholder={t('filter.maxPrice')}
+                aria-label={t('filter.maxPrice')}
                 className={`px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 ${tc.input}`}
               />
 
@@ -679,17 +706,17 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                   aria-label="Sort products"
                   className={`w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 ${tc.input}`}
                 >
-                  <option value="newest">Sort: Newest</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="popularity">Popularity</option>
+                  <option value="newest">{t('filter.sortNewest')}</option>
+                  <option value="price-asc">{t('filter.sortPriceAsc')}</option>
+                  <option value="price-desc">{t('filter.sortPriceDesc')}</option>
+                  <option value="popularity">{t('filter.sortPopularity')}</option>
                 </select>
               </div>
             </div>
           </div>
 
           {errorMsg && (
-            <div className="p-4 mb-6 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+            <div className="p-4 mb-6 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-sm text-red-700 dark:text-red-300">
               {errorMsg}
             </div>
           )}
@@ -701,11 +728,11 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                   key={i}
                   className={`border rounded-xl overflow-hidden animate-pulse ${tc.cardBg}`}
                 >
-                  <div className="aspect-[4/3] bg-slate-200/40" />
+                  <div className="aspect-[4/3] bg-slate-200/40 dark:bg-slate-800/70" />
                   <div className="p-5 space-y-3">
-                    <div className="h-3 w-24 bg-slate-200/40 rounded" />
-                    <div className="h-5 w-3/4 bg-slate-200/40 rounded" />
-                    <div className="h-4 w-1/3 bg-slate-200/40 rounded" />
+                    <div className="h-3 w-24 bg-slate-200/40 dark:bg-slate-800/70 rounded" />
+                    <div className="h-5 w-3/4 bg-slate-200/40 dark:bg-slate-800/70 rounded" />
+                    <div className="h-4 w-1/3 bg-slate-200/40 dark:bg-slate-800/70 rounded" />
                   </div>
                 </div>
               ))}
@@ -713,20 +740,19 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
           ) : products.length === 0 ? (
             <div className={`border rounded-xl p-12 text-center space-y-2 ${tc.surfaceBg}`}>
               <p className={`text-base font-semibold ${tc.textPrimary}`}>
-                No products in catalog yet
+                {t('catalog.emptyTitle')}
               </p>
               <p className={`text-sm max-w-md mx-auto ${tc.textMuted}`}>
-                Products added from the {settings.storeName} Admin Console will appear here in real
-                time. Contact us directly on Telegram or phone for custom workstation quotes.
+                {t('catalog.emptyDesc', { storeName: settings.storeName })}
               </p>
             </div>
           ) : filteredProducts.length === 0 ? (
             <div className={`border rounded-xl p-12 text-center ${tc.surfaceBg}`}>
               <p className={`text-base font-semibold ${tc.textPrimary}`}>
-                No hardware matches your current filters
+                {t('catalog.noMatchTitle')}
               </p>
               <p className={`text-sm mt-1 ${tc.textMuted}`}>
-                Try clearing search terms or switching back to all categories.
+                {t('catalog.noMatchDesc')}
               </p>
               <button
                 type="button"
@@ -740,7 +766,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                 }}
                 className={`mt-4 px-4 py-2 text-xs font-semibold rounded-lg ${tc.primaryBtn}`}
               >
-                Reset Filters
+                {t('filter.reset')}
               </button>
             </div>
           ) : (
@@ -776,9 +802,9 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                             {product.brandName}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span>{product.categoryName}</span>
+                          <span>{translateCategory(language, product.categorySlug, product.categoryName)}</span>
                           <span aria-hidden="true">·</span>
-                          <span>{product.condition}</span>
+                          <span>{translateCondition(language, product.condition)}</span>
                         </div>
                         <h3 className={`text-base font-semibold leading-snug ${tc.textPrimary}`}>
                           <button
@@ -821,7 +847,9 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                               inStock ? tc.stockOk : tc.stockOut
                             }`}
                           >
-                            {inStock ? `${product.stockQuantity} in stock` : 'Out of stock'}
+                            {inStock
+                              ? t('product.inStock', { count: product.stockQuantity })
+                              : t('product.outOfStock')}
                           </span>
                         </div>
 
@@ -834,7 +862,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                                 onClick={() => addToCart(product, 1)}
                                 className={`flex-1 px-4 py-2 text-xs font-semibold rounded-lg disabled:opacity-45 transition-colors whitespace-nowrap ${tc.primaryBtn}`}
                               >
-                                {inStock ? 'Add to Cart' : 'Out of Stock'}
+                                {inStock ? t('product.addToCart') : t('product.outOfStockBtn')}
                               </button>
                             )}
                             {sfConfig.showSpecsButton && (
@@ -843,7 +871,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                                 onClick={() => setSelectedProduct(product)}
                                 className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${tc.secondaryBtn}`}
                               >
-                                Specs
+                                {t('product.specs')}
                               </button>
                             )}
                           </div>
@@ -862,17 +890,16 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
           <div className={`border rounded-xl p-5 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 ${tc.surfaceBg}`}>
             {sfConfig.showTrackOrder && (
               <div className="lg:col-span-7 space-y-4 min-w-0">
-                <h2 className={`text-xl font-bold ${tc.textPrimary}`}>Track Your Order</h2>
+                <h2 className={`text-xl font-bold ${tc.textPrimary}`}>{t('track.title')}</h2>
                 <p className={`text-sm ${tc.textSecondary}`}>
-                  Enter your order code (for example, <span className="font-mono">ORD-2026-4081</span>)
-                  to inspect live confirmation and fulfillment status.
+                  {t('track.desc', { code: 'ORD-2026-4081' })}
                 </p>
                 <form onSubmit={handleTrackOrder} className="flex flex-col sm:flex-row gap-2">
                   <input
                     value={trackInput}
                     onChange={(e) => setTrackInput(e.target.value)}
-                    placeholder="Enter Order Number (e.g. ORD-2026-4081)"
-                    aria-label="Order number to track"
+                    placeholder={t('track.placeholder')}
+                    aria-label={t('track.placeholder')}
                     className={`w-full min-w-0 flex-1 px-3.5 py-2.5 text-sm font-mono border rounded-lg focus:outline-none focus:ring-2 ${tc.input}`}
                   />
                   <button
@@ -880,7 +907,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                     disabled={trackingLoading}
                     className={`px-5 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 ${tc.primaryBtn}`}
                   >
-                    {trackingLoading ? 'Checking...' : 'Check Status'}
+                    {trackingLoading ? t('track.checking') : t('track.checkStatus')}
                   </button>
                 </form>
 
@@ -895,11 +922,11 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                         {trackedOrder.orderNumber}
                       </span>
                       <span className={`font-semibold ${tc.textPrimary}`}>
-                        Status: {trackedOrder.status}
+                        {t('track.status', { status: translateOrderStatus(language, trackedOrder.status) })}
                       </span>
                     </div>
                     <div className={`text-xs ${tc.textSecondary}`}>
-                      Customer: {trackedOrder.customerName} · Total:{' '}
+                      {t('track.customerTotal', { name: trackedOrder.customerName })}{' '}
                       <span className="font-mono">
                         ${Number(trackedOrder.totalAmount).toFixed(2)}
                       </span>
@@ -916,10 +943,9 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                   : 'lg:col-span-12 space-y-4'
               }
             >
-              <h2 className={`text-xl font-bold ${tc.textPrimary}`}>Direct Hardware Desk</h2>
+              <h2 className={`text-xl font-bold ${tc.textPrimary}`}>{t('desk.title')}</h2>
               <p className={`text-sm ${tc.textSecondary}`}>
-                Need custom workstation quotes, bulk B2B pricing, or immediate Telegram pickup
-                confirmation?
+                {t('desk.desc')}
               </p>
               <div className="space-y-2.5 text-sm">
                 <a
@@ -933,7 +959,7 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
                     <div className={`font-semibold ${tc.textPrimary}`}>
                       Telegram @{settings.telegramUsername.replace(/^@/, '')}
                     </div>
-                    <div className={`text-xs ${tc.textMuted}`}>Fast hardware & stock desk</div>
+                    <div className={`text-xs ${tc.textMuted}`}>{t('desk.telegramHint')}</div>
                   </div>
                 </a>
                 <a
@@ -957,27 +983,30 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
       <footer className={`border-t py-8 ${tc.footerBg}`}>
         <div className={`max-w-[1280px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs ${tc.textMuted}`}>
           <div>
-            © {new Date().getFullYear()} {settings.storeName}. All prices synced in USD & KHR (1 USD ={' '}
-            {exchangeRate.toLocaleString()} ៛).
+            {t('footer.rights', {
+              year: new Date().getFullYear(),
+              storeName: settings.storeName,
+              rate: exchangeRate.toLocaleString(),
+            })}
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-5">
             <a href="#catalog" className={tc.navLink}>
-              Catalog
+              {t('footer.catalog')}
             </a>
             <a href="#track-order" className={tc.navLink}>
-              Order Tracking
+              {t('footer.orderTracking')}
             </a>
             {isStaff ? (
               <button type="button" onClick={onNavigateAdmin} className={tc.navLink}>
-                Admin Portal
+                {t('nav.adminPortal')}
               </button>
             ) : !profile ? (
               <button type="button" onClick={() => openLoginPrompt()} className={tc.navLink}>
-                Login
+                {t('nav.login')}
               </button>
             ) : (
               <button type="button" onClick={() => logout()} className={tc.navLink}>
-                Logout
+                {t('nav.logout')}
               </button>
             )}
           </div>

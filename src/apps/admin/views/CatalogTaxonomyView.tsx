@@ -83,10 +83,10 @@ export function CatalogTaxonomyView({
       {canManage && (
         <form
           onSubmit={handleCreate}
-          className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row gap-3 items-end"
+          className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row gap-3 items-end"
         >
           <div className="flex-1 w-full">
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
               {mode === 'categories' ? 'New Category Name *' : 'New Brand Name *'}
             </label>
             <input
@@ -94,11 +94,11 @@ export function CatalogTaxonomyView({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={mode === 'categories' ? 'e.g. Capture Cards' : 'e.g. Fractal Design'}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div className="flex-1 w-full">
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
               {mode === 'categories' ? 'Description' : 'Website URL'}
             </label>
             <input
@@ -109,13 +109,13 @@ export function CatalogTaxonomyView({
                   ? 'Internal notes or catalog summary'
                   : 'https://www.fractal-design.com'
               }
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             Add {mode === 'categories' ? 'Category' : 'Brand'}
@@ -129,10 +129,10 @@ export function CatalogTaxonomyView({
         </div>
       )}
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-xs text-slate-500">
+            <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182132] text-xs text-slate-500 dark:text-slate-400">
               <th className="py-3 px-4 font-medium">Name</th>
               <th className="py-3 px-4 font-medium">Slug</th>
               <th className="py-3 px-4 font-medium">
@@ -141,12 +141,12 @@ export function CatalogTaxonomyView({
               <th className="py-3 px-4 font-medium text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-xs">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
             {rows.map((item: any) => (
-              <tr key={item.id} className="h-11 hover:bg-slate-50">
-                <td className="py-2 px-4 font-semibold text-slate-900">{item.name}</td>
-                <td className="py-2 px-4 font-mono text-slate-500">{item.slug}</td>
-                <td className="py-2 px-4 text-slate-600">
+              <tr key={item.id} className="h-11 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-50">{item.name}</td>
+                <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-400">{item.slug}</td>
+                <td className="py-2 px-4 text-slate-600 dark:text-slate-300">
                   {mode === 'categories'
                     ? item.description || (item.isDefault ? 'Default category' : 'Custom category')
                     : item.website || '—'}

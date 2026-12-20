@@ -220,7 +220,7 @@ export function ProductsManager({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex flex-1 items-center gap-3">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -232,7 +232,7 @@ export function ProductsManager({
               }}
               placeholder="Search SKU, name, model..."
               aria-label="Search admin products"
-              className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400"
             />
           </div>
           <select
@@ -242,7 +242,7 @@ export function ProductsManager({
               setPage(1);
             }}
             aria-label="Filter products by category"
-            className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+            className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -257,7 +257,7 @@ export function ProductsManager({
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             Add Product
@@ -271,11 +271,11 @@ export function ProductsManager({
         </div>
       )}
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs text-slate-500">
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182132] text-xs text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">Product</th>
                 <th className="py-3 px-4 font-medium">SKU / Category</th>
                 <th className="py-3 px-4 font-medium text-right">Purchase</th>
@@ -286,12 +286,12 @@ export function ProductsManager({
                 <th className="py-3 px-4 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
               {paginated.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50">
+                <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
                   <td className="py-2.5 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-9 rounded border border-slate-200 overflow-hidden shrink-0 bg-slate-50">
+                      <div className="w-11 h-9 rounded border border-slate-200 dark:border-slate-800 overflow-hidden shrink-0 bg-slate-50 dark:bg-[#182132]">
                         <HardwareImage
                           src={p.primaryImage}
                           alt={p.name}
@@ -299,23 +299,23 @@ export function ProductsManager({
                         />
                       </div>
                       <div>
-                        <div className="font-semibold text-slate-900 max-w-[240px] truncate">
+                        <div className="font-semibold text-slate-900 dark:text-slate-50 max-w-[240px] truncate">
                           {p.name}
                         </div>
-                        <div className="text-slate-500">
+                        <div className="text-slate-500 dark:text-slate-400">
                           {p.brandName} · {p.condition}
                         </div>
                       </div>
                     </div>
                   </td>
                   <td className="py-2.5 px-4">
-                    <div className="font-mono text-slate-800">{p.sku}</div>
-                    <div className="text-slate-500">{p.categoryName}</div>
+                    <div className="font-mono text-slate-800 dark:text-slate-100">{p.sku}</div>
+                    <div className="text-slate-500 dark:text-slate-400">{p.categoryName}</div>
                   </td>
-                  <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-600">
+                  <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
                     {formatCurrencyValue(p.purchasePrice, currency, exchangeRate, khrRounding)}
                   </td>
-                  <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold text-slate-900">
+                  <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-50">
                     {formatCurrencyValue(
                       p.effectiveSellingPrice,
                       currency,
@@ -332,12 +332,12 @@ export function ProductsManager({
                         ? 'text-red-600'
                         : p.stockQuantity <= p.minStockLevel
                         ? 'text-amber-700'
-                        : 'text-slate-900'
+                        : 'text-slate-900 dark:text-slate-50'
                     }`}
                   >
                     {p.stockQuantity}
                   </td>
-                  <td className="py-2.5 px-4 text-slate-600">
+                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">
                     {p.isPublic ? 'Public' : 'Hidden'}
                     {p.isFeatured ? ' · Featured' : ''}
                   </td>
@@ -348,7 +348,7 @@ export function ProductsManager({
                           type="button"
                           onClick={() => openEditModal(p)}
                           aria-label={`Edit ${p.name}`}
-                          className="p-1.5 rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                          className="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
@@ -369,7 +369,7 @@ export function ProductsManager({
           </table>
         </div>
 
-        <div className="px-4 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>
             Showing {paginated.length} of {filtered.length} products
           </span>
@@ -378,7 +378,7 @@ export function ProductsManager({
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="px-2.5 py-1 border border-slate-300 rounded disabled:opacity-40"
+              className="px-2.5 py-1 border border-slate-300 dark:border-slate-700 rounded disabled:opacity-40"
             >
               Prev
             </button>
@@ -389,7 +389,7 @@ export function ProductsManager({
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="px-2.5 py-1 border border-slate-300 rounded disabled:opacity-40"
+              className="px-2.5 py-1 border border-slate-300 dark:border-slate-700 rounded disabled:opacity-40"
             >
               Next
             </button>
@@ -405,16 +405,16 @@ export function ProductsManager({
           aria-modal="true"
           aria-label={editing ? 'Edit Product' : 'Add Product'}
         >
-          <div className="bg-white border border-slate-200 rounded-xl w-full max-w-3xl overflow-hidden shadow-xl my-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-              <h2 className="text-base font-bold text-slate-900">
+          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl w-full max-w-3xl overflow-hidden shadow-xl my-auto">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
                 {editing ? `Edit Product — ${editing.sku}` : 'Create New Hardware Product'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close product modal"
-                className="p-1.5 rounded hover:bg-slate-100"
+                className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -429,42 +429,42 @@ export function ProductsManager({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Product Name *
                   </label>
                   <input
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">SKU *</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">SKU *</label>
                   <input
                     required
                     value={sku}
                     onChange={(e) => setSku(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Model Number *
                   </label>
                   <input
                     required
                     value={model}
                     onChange={(e) => setModel(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Category *</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Category *</label>
                   <select
                     value={categoryId}
                     onChange={(e) => setCategoryId(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -474,11 +474,11 @@ export function ProductsManager({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Brand *</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Brand *</label>
                   <select
                     value={brandId}
                     onChange={(e) => setBrandId(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
                   >
                     {brands.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -488,7 +488,7 @@ export function ProductsManager({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Purchase Price (USD) *
                   </label>
                   <input
@@ -498,11 +498,11 @@ export function ProductsManager({
                     required
                     value={purchasePrice}
                     onChange={(e) => setPurchasePrice(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Selling Price (USD) *
                   </label>
                   <input
@@ -512,11 +512,11 @@ export function ProductsManager({
                     required
                     value={sellingPrice}
                     onChange={(e) => setSellingPrice(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Discount Price (USD, optional)
                   </label>
                   <input
@@ -525,21 +525,21 @@ export function ProductsManager({
                     min="0"
                     value={discountPrice}
                     onChange={(e) => setDiscountPrice(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-                  <span className="text-slate-600">Gross Profit / Margin</span>
+                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#182132] border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span className="text-slate-600 dark:text-slate-300">Gross Profit / Margin</span>
                   <span className="font-mono font-bold text-emerald-700">
                     ${liveMargin.grossProfit.toFixed(2)} ({liveMargin.marginPercent}%)
                   </span>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Condition</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Condition</label>
                   <select
                     value={condition}
                     onChange={(e) => setCondition(e.target.value as any)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
                   >
                     <option value="Brand New">Brand New</option>
                     <option value="Open Box">Open Box</option>
@@ -548,7 +548,7 @@ export function ProductsManager({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Min Stock Level
                   </label>
                   <input
@@ -556,12 +556,12 @@ export function ProductsManager({
                     min="0"
                     value={minStockLevel}
                     onChange={(e) => setMinStockLevel(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 {!editing && (
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                       Opening Stock Quantity
                     </label>
                     <input
@@ -569,12 +569,12 @@ export function ProductsManager({
                       min="0"
                       value={initialQuantity}
                       onChange={(e) => setInitialQuantity(e.target.value)}
-                      className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                      className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                     />
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Warranty (Months)
                   </label>
                   <input
@@ -582,26 +582,26 @@ export function ProductsManager({
                     min="0"
                     value={warrantyMonths}
                     onChange={(e) => setWarrantyMonths(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Barcode</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Barcode</label>
                   <input
                     value={barcode}
                     onChange={(e) => setBarcode(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Product Image URL or Studio Asset
                   </label>
                   <div className="flex gap-2">
                     <select
                       value={PRESET_IMAGES.some((i) => i.url === imageUrl) ? imageUrl : ''}
                       onChange={(e) => e.target.value && setImageUrl(e.target.value)}
-                      className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                      className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
                     >
                       <option value="">Custom URL...</option>
                       {PRESET_IMAGES.map((img) => (
@@ -613,12 +613,12 @@ export function ProductsManager({
                     <input
                       value={imageUrl}
                       onChange={(e) => setImageUrl(e.target.value)}
-                      className="flex-1 px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg"
+                      className="flex-1 px-3 py-2 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                     />
                   </div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                     Description *
                   </label>
                   <textarea
@@ -626,18 +626,18 @@ export function ProductsManager({
                     rows={3}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
                 <div className="sm:col-span-2">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-medium text-slate-700">Specifications</span>
+                    <span className="text-xs font-medium text-slate-700 dark:text-slate-200">Specifications</span>
                     <button
                       type="button"
                       onClick={() =>
                         setSpecsList((prev) => [...prev, { specKey: '', specValue: '' }])
                       }
-                      className="text-xs font-semibold text-slate-700 hover:text-slate-900"
+                      className="text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white"
                     >
                       + Add Spec Row
                     </button>
@@ -655,7 +655,7 @@ export function ProductsManager({
                               )
                             )
                           }
-                          className="w-1/3 px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
+                          className="w-1/3 px-3 py-1.5 text-xs border border-slate-300 dark:border-slate-700 rounded-lg"
                         />
                         <input
                           placeholder="Spec Value (e.g. 16GB GDDR6X)"
@@ -667,7 +667,7 @@ export function ProductsManager({
                               )
                             )
                           }
-                          className="flex-1 px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
+                          className="flex-1 px-3 py-1.5 text-xs border border-slate-300 dark:border-slate-700 rounded-lg"
                         />
                         <button
                           type="button"
@@ -685,7 +685,7 @@ export function ProductsManager({
               </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-2">
-                <label className="inline-flex items-center gap-2 text-xs text-slate-700">
+                <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
                   <input
                     type="checkbox"
                     checked={isPublic}
@@ -693,7 +693,7 @@ export function ProductsManager({
                   />
                   Visible on Public Storefront
                 </label>
-                <label className="inline-flex items-center gap-2 text-xs text-slate-700">
+                <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
                   <input
                     type="checkbox"
                     checked={isFeatured}
@@ -701,7 +701,7 @@ export function ProductsManager({
                   />
                   Featured Product
                 </label>
-                <label className="inline-flex items-center gap-2 text-xs text-slate-700">
+                <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
                   <input
                     type="checkbox"
                     checked={serialTracked}
@@ -711,18 +711,18 @@ export function ProductsManager({
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-700"
+                  className="px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 disabled:opacity-50"
+                  className="px-5 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50"
                 >
                   {saving ? 'Saving...' : editing ? 'Save Changes' : 'Create Product'}
                 </button>

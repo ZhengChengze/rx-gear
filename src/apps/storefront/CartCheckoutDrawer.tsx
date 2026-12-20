@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Lock, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { HardwareImage } from '../../components/HardwareImage';
 import { useAdminAuth } from '../../contexts/AuthContext';
+import { usePreferences } from '../../contexts/PreferencesContext';
+import { translateOrderStatus } from '../../i18n/translations';
 import { apiUrl, nonJsonApiError, readJsonSafe } from '../../lib/api';
 import { CurrencyCode, formatCurrencyValue } from '../../shared/commerce';
 import { OrderRecord, ProductItem } from '../../types/catalog';
@@ -37,6 +39,7 @@ export function CartCheckoutDrawer({
   onRequireLogin,
 }: CartCheckoutDrawerProps) {
   const { profile, getToken } = useAdminAuth();
+  const { language, t } = usePreferences();
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [telegramUsername, setTelegramUsername] = useState('');
@@ -58,13 +61,14 @@ export function CartCheckoutDrawer({
     (sum, item) => sum + item.product.effectiveSellingPrice * item.quantity,
     0
   );
+  const totalCount = items.reduce((a, b) => a + b.quantity, 0);
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     const token = await getToken();
     if (!token || !profile) {
-      onRequireLogin('Please sign in or create a customer account before submitting an order.');
+      onRequireLogin(t('cart.loginPromptAdd'));
       return;
     }
 
@@ -91,7 +95,7 @@ export function CartCheckoutDrawer({
       });
       const data = await readJsonSafe<any>(res);
       if (res.status === 401) {
-        onRequireLogin('Your session expired. Please sign in to place your order.');
+        onRequireLogin(t('cart.loginPromptAdd'));
         return;
       }
       if (!data) {
@@ -113,19 +117,22 @@ export function CartCheckoutDrawer({
     }
   };
 
+  const inputCls =
+    'w-full px-3 py-2 text-sm bg-white dark:bg-[#0B101B] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400';
+
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 dark:bg-black/70 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Shopping Cart and Checkout"
+      aria-label={t('cart.title', { count: totalCount })}
     >
-      <div className="bg-white text-slate-900 w-full max-w-lg h-full flex flex-col border-l border-slate-200 shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+      <div className="bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 w-full max-w-lg h-full flex flex-col border-l border-slate-200 dark:border-slate-800 shadow-2xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-slate-900" />
-            <h2 className="text-lg font-bold text-slate-900">
-              {confirmedOrder ? 'Order Submitted' : `Your Cart (${items.reduce((a, b) => a + b.quantity, 0)})`}
+            <ShoppingBag className="w-5 h-5 text-slate-900 dark:text-slate-100" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+              {confirmedOrder ? t('cart.orderSubmitted') : t('cart.title', { count: totalCount })}
             </h2>
           </div>
           <button
@@ -134,8 +141,8 @@ export function CartCheckoutDrawer({
               setConfirmedOrder(null);
               onClose();
             }}
-            aria-label="Close cart drawer"
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+            aria-label={t('common.close')}
+            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="w-5 h-5" />
           </button>
@@ -144,37 +151,37 @@ export function CartCheckoutDrawer({
         <div className="flex-1 overflow-y-auto p-6">
           {confirmedOrder ? (
             <div className="space-y-5">
-              <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="p-5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 flex items-start gap-3">
+                <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-base font-bold text-emerald-950">
-                    Order {confirmedOrder.orderNumber} Received
+                  <h3 className="text-base font-bold text-emerald-950 dark:text-emerald-200">
+                    {t('cart.received', { orderNumber: confirmedOrder.orderNumber })}
                   </h3>
-                  <p className="text-sm text-emerald-800 mt-1">
-                    Status: <span className="font-semibold">{confirmedOrder.status}</span>. Our
-                    staff will confirm availability and contact you shortly via phone or Telegram.
+                  <p className="text-sm text-emerald-800 dark:text-emerald-300 mt-1">
+                    {t('track.status', { status: translateOrderStatus(language, confirmedOrder.status) })}.{' '}
+                    {t('cart.receivedDesc')}
                   </p>
                 </div>
               </div>
 
-              <div className="border border-slate-200 rounded-lg divide-y divide-slate-100">
+              <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
                 <div className="px-4 py-3 flex justify-between text-xs">
-                  <span className="text-slate-500">Order Reference</span>
-                  <span className="font-mono font-semibold text-slate-900">
+                  <span className="text-slate-500 dark:text-slate-400">{t('cart.orderRef')}</span>
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                     {confirmedOrder.orderNumber}
                   </span>
                 </div>
                 <div className="px-4 py-3 flex justify-between text-xs">
-                  <span className="text-slate-500">Customer</span>
-                  <span className="font-medium text-slate-900">{confirmedOrder.customerName}</span>
+                  <span className="text-slate-500 dark:text-slate-400">{t('cart.customer')}</span>
+                  <span className="font-medium text-slate-900 dark:text-slate-100">{confirmedOrder.customerName}</span>
                 </div>
                 <div className="px-4 py-3 flex justify-between text-xs">
-                  <span className="text-slate-500">Phone</span>
-                  <span className="font-mono text-slate-900">{confirmedOrder.customerPhone}</span>
+                  <span className="text-slate-500 dark:text-slate-400">{t('cart.phone')}</span>
+                  <span className="font-mono text-slate-900 dark:text-slate-100">{confirmedOrder.customerPhone}</span>
                 </div>
                 <div className="px-4 py-3 flex justify-between text-sm font-bold">
-                  <span className="text-slate-900">Order Total</span>
-                  <span className="font-mono tabular-nums text-slate-900">
+                  <span className="text-slate-900 dark:text-slate-100">{t('cart.total')}</span>
+                  <span className="font-mono tabular-nums text-slate-900 dark:text-slate-50">
                     {formatCurrencyValue(
                       confirmedOrder.totalAmount,
                       currency,
@@ -191,46 +198,48 @@ export function CartCheckoutDrawer({
                   setConfirmedOrder(null);
                   onClose();
                 }}
-                className="w-full py-2.5 px-4 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800"
+                className="w-full py-2.5 px-4 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-sm font-medium rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200"
               >
-                Continue Browsing Hardware
+                {t('cart.continueBrowsing')}
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <ShoppingBag className="w-10 h-10 text-slate-300 mb-3" strokeWidth={1.5} />
-              <p className="text-base font-semibold text-slate-900">Your cart is empty</p>
-              <p className="text-sm text-slate-500 mt-1 max-w-xs">
-                Browse GPUs, CPUs, mechanical keyboards, and storage drives to start your build.
+              <ShoppingBag className="w-10 h-10 text-slate-300 dark:text-slate-600 mb-3" strokeWidth={1.5} />
+              <p className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                {t('cart.emptyTitle')}
+              </p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
+                {t('cart.emptyDesc')}
               </p>
             </div>
           ) : !profile ? (
-            <div className="p-6 rounded-xl border border-slate-200 bg-slate-50 space-y-4 text-center">
-              <div className="w-10 h-10 mx-auto rounded-lg bg-slate-900 text-white flex items-center justify-center">
+            <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182132] space-y-4 text-center">
+              <div className="w-10 h-10 mx-auto rounded-lg bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 flex items-center justify-center">
                 <Lock className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-slate-900">Sign In to Complete Checkout</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Please sign in or create a customer account to purchase hardware from RX Gear.
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">
+                  {t('cart.signInTitle')}
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {t('cart.signInDesc')}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() =>
-                  onRequireLogin('Sign in or register as a customer to place your order.')
-                }
-                className="w-full py-2.5 px-4 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800"
+                onClick={() => onRequireLogin(t('cart.signInDesc'))}
+                className="w-full py-2.5 px-4 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200"
               >
-                Login / Create Account
+                {t('nav.loginOrCreate')}
               </button>
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="divide-y divide-slate-200 border border-slate-200 rounded-lg">
+              <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg">
                 {items.map(({ product, quantity }) => (
                   <div key={product.id} className="p-4 flex gap-3.5">
-                    <div className="w-20 aspect-[4/3] rounded-md overflow-hidden border border-slate-200 shrink-0 bg-slate-50">
+                    <div className="w-20 aspect-[4/3] rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-50 dark:bg-[#182132]">
                       <HardwareImage
                         src={product.primaryImage}
                         alt={product.name}
@@ -238,26 +247,26 @@ export function CartCheckoutDrawer({
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs text-slate-500">{product.brandName}</div>
-                      <h3 className="text-sm font-semibold text-slate-900 truncate">
+                      <div className="text-xs text-slate-500 dark:text-slate-400">{product.brandName}</div>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                         {product.name}
                       </h3>
-                      <div className="text-xs font-mono tabular-nums text-slate-700 mt-1">
+                      <div className="text-xs font-mono tabular-nums text-slate-700 dark:text-slate-300 mt-1">
                         {formatCurrencyValue(
                           product.effectiveSellingPrice,
                           currency,
                           exchangeRate,
                           khrRounding
                         )}{' '}
-                        each
+                        {t('cart.each')}
                       </div>
                       <div className="flex items-center justify-between mt-3">
-                        <div className="inline-flex items-center border border-slate-200 rounded-md">
+                        <div className="inline-flex items-center border border-slate-200 dark:border-slate-700 rounded-md">
                           <button
                             type="button"
                             onClick={() => onUpdateQty(product.id, quantity - 1)}
                             aria-label={`Decrease ${product.name} quantity`}
-                            className="p-1.5 text-slate-600 hover:bg-slate-100"
+                            className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -271,7 +280,7 @@ export function CartCheckoutDrawer({
                               )
                             }
                             aria-label={`Increase ${product.name} quantity`}
-                            className="p-1.5 text-slate-600 hover:bg-slate-100"
+                            className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
@@ -280,7 +289,7 @@ export function CartCheckoutDrawer({
                           type="button"
                           onClick={() => onRemoveItem(product.id)}
                           aria-label={`Remove ${product.name}`}
-                          className="p-1.5 text-slate-400 hover:text-red-600"
+                          className="p-1.5 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-rose-400"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -291,19 +300,19 @@ export function CartCheckoutDrawer({
               </div>
 
               <form onSubmit={handleSubmitOrder} className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-200 pb-2">
-                  Customer & Delivery Information
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-2">
+                  {t('cart.deliveryHeading')}
                 </h3>
 
                 {errorMsg && (
-                  <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+                  <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
                     {errorMsg}
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="checkout-name" className="block text-xs font-medium text-slate-700 mb-1">
-                    Full Name *
+                  <label htmlFor="checkout-name" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    {t('cart.fullName')}
                   </label>
                   <input
                     id="checkout-name"
@@ -311,14 +320,14 @@ export function CartCheckoutDrawer({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g. Dara Sokha"
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+                    className={inputCls}
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="checkout-phone" className="block text-xs font-medium text-slate-700 mb-1">
-                      Phone Number *
+                    <label htmlFor="checkout-phone" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      {t('cart.phoneLabel')}
                     </label>
                     <input
                       id="checkout-phone"
@@ -326,67 +335,66 @@ export function CartCheckoutDrawer({
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="+855 12 345 678"
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label htmlFor="checkout-telegram" className="block text-xs font-medium text-slate-700 mb-1">
-                      Telegram Username
+                    <label htmlFor="checkout-telegram" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      {t('cart.telegramLabel')}
                     </label>
                     <input
                       id="checkout-telegram"
                       value={telegramUsername}
                       onChange={(e) => setTelegramUsername(e.target.value)}
                       placeholder="@username"
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+                      className={inputCls}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="checkout-address" className="block text-xs font-medium text-slate-700 mb-1">
-                    Delivery Address (Optional for Store Pickup)
+                  <label htmlFor="checkout-address" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    {t('cart.addressLabel')}
                   </label>
                   <input
                     id="checkout-address"
                     value={deliveryAddress}
                     onChange={(e) => setDeliveryAddress(e.target.value)}
-                    placeholder="Street, Sangkat, Khan, City"
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+                    placeholder={t('cart.addressPlaceholder')}
+                    className={inputCls}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="checkout-notes" className="block text-xs font-medium text-slate-700 mb-1">
-                    Order Notes
+                  <label htmlFor="checkout-notes" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    {t('cart.notesLabel')}
                   </label>
                   <textarea
                     id="checkout-notes"
                     rows={2}
                     value={orderNotes}
                     onChange={(e) => setOrderNotes(e.target.value)}
-                    placeholder="Assembly requests, preferred delivery window..."
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+                    placeholder={t('cart.notesPlaceholder')}
+                    className={inputCls}
                   />
                 </div>
 
-                <div className="pt-3 border-t border-slate-200 space-y-2">
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-slate-600">Total Payable</span>
-                    <span className="text-lg font-bold font-mono tabular-nums text-slate-900">
+                    <span className="text-slate-600 dark:text-slate-300">{t('cart.totalPayable')}</span>
+                    <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
                       {formatCurrencyValue(subtotalUsd, currency, exchangeRate, khrRounding)}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500">
-                    Signed in as {profile.email}. Inventory is reserved upon administrator
-                    confirmation.
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    {t('cart.signedInHint', { email: profile.email })}
                   </p>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3 px-4 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-slate-800 disabled:opacity-50 transition-colors"
+                    className="w-full py-3 px-4 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-sm font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 transition-colors"
                   >
-                    {submitting ? 'Submitting Order...' : 'Submit Order'}
+                    {submitting ? t('cart.submitting') : t('cart.submit')}
                   </button>
                 </div>
               </form>

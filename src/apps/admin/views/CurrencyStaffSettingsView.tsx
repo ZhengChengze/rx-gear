@@ -185,21 +185,21 @@ export function CurrencyStaffSettingsView({
 
         <form
           onSubmit={handleSaveCurrency}
-          className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+          className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
                 USD & KHR Exchange Rate Configuration
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Updating the rate applies immediately to live pricing without altering historical
                 sales or orders.
               </p>
             </div>
             <div className="text-right">
-              <div className="text-xs text-slate-500">Current Rate</div>
-              <div className="text-lg font-bold font-mono text-slate-900">
+              <div className="text-xs text-slate-500 dark:text-slate-400">Current Rate</div>
+              <div className="text-lg font-bold font-mono text-slate-900 dark:text-slate-50">
                 1 USD = {exchangeRate.toLocaleString()} KHR
               </div>
             </div>
@@ -207,7 +207,7 @@ export function CurrencyStaffSettingsView({
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                 1 USD equals (KHR)
               </label>
               <input
@@ -218,18 +218,18 @@ export function CurrencyStaffSettingsView({
                 disabled={!canManageCurrency}
                 value={rateInput}
                 onChange={(e) => setRateInput(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                 KHR Price Rounding
               </label>
               <select
                 disabled={!canManageCurrency}
                 value={khrRounding}
                 onChange={(e) => setKhrRounding(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               >
                 <option value="1">Exact (1 ៛)</option>
                 <option value="100">Nearest 100 ៛</option>
@@ -238,28 +238,28 @@ export function CurrencyStaffSettingsView({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                 Admin Primary Currency
               </label>
               <select
                 disabled={!canManageCurrency}
                 value={primaryCurrency}
                 onChange={(e) => setPrimaryCurrency(e.target.value as CurrencyCode)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               >
                 <option value="USD">USD ($)</option>
                 <option value="KHR">KHR (៛)</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                 Default Storefront Currency
               </label>
               <select
                 disabled={!canManageCurrency}
                 value={storefrontCurrency}
                 onChange={(e) => setStorefrontCurrency(e.target.value as CurrencyCode)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               >
                 <option value="USD">USD ($)</option>
                 <option value="KHR">KHR (៛)</option>
@@ -273,13 +273,13 @@ export function CurrencyStaffSettingsView({
               value={rateNotes}
               onChange={(e) => setRateNotes(e.target.value)}
               placeholder="Rate update note (e.g. NBC daily reference)"
-              className="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="flex-1 px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
             {canManageCurrency && (
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800"
+                className="px-5 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200"
               >
                 {saving ? 'Updating...' : 'Update Exchange Rate'}
               </button>
@@ -287,13 +287,13 @@ export function CurrencyStaffSettingsView({
           </div>
         </form>
 
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200">
-            <h3 className="text-base font-bold text-slate-900">Historical Exchange Rates</h3>
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">Historical Exchange Rates</h3>
           </div>
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">Effective From</th>
                 <th className="py-3 px-4 font-medium">Pair</th>
                 <th className="py-3 px-4 font-medium text-right">Rate</th>
@@ -301,20 +301,20 @@ export function CurrencyStaffSettingsView({
                 <th className="py-3 px-4 font-medium">Notes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {rateHistory.map((r) => (
                 <tr key={r.id} className="h-10">
-                  <td className="py-2 px-4 font-mono text-slate-500">
+                  <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-400">
                     {new Date(r.effectiveFrom).toLocaleString()}
                   </td>
                   <td className="py-2 px-4 font-mono">
                     {r.baseCurrency} / {r.targetCurrency}
                   </td>
-                  <td className="py-2 px-4 text-right font-mono tabular-nums font-bold text-slate-900">
+                  <td className="py-2 px-4 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-slate-50">
                     {Number(r.rate).toLocaleString()}
                   </td>
-                  <td className="py-2 px-4 text-slate-700">{r.updatedByName}</td>
-                  <td className="py-2 px-4 text-slate-500">{r.notes || '—'}</td>
+                  <td className="py-2 px-4 text-slate-700 dark:text-slate-200">{r.updatedByName}</td>
+                  <td className="py-2 px-4 text-slate-500 dark:text-slate-400">{r.notes || '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -333,33 +333,33 @@ export function CurrencyStaffSettingsView({
           </div>
         )}
 
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200">
-            <h2 className="text-base font-bold text-slate-900">Staff Accounts & Roles</h2>
-            <p className="text-xs text-slate-500">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">Staff Accounts & Roles</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Accounts are provisioned automatically on verified Google Sign-In and governed by
               PostgreSQL RBAC roles.
             </p>
           </div>
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">Staff Member</th>
                 <th className="py-3 px-4 font-medium">Email</th>
                 <th className="py-3 px-4 font-medium">Assigned Role</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {(staffData?.profiles || []).map((prof) => (
                 <tr key={prof.id} className="h-12">
-                  <td className="py-2 px-4 font-semibold text-slate-900">{prof.fullName}</td>
-                  <td className="py-2 px-4 font-mono text-slate-600">{prof.email}</td>
+                  <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-50">{prof.fullName}</td>
+                  <td className="py-2 px-4 font-mono text-slate-600 dark:text-slate-300">{prof.email}</td>
                   <td className="py-2 px-4">
                     <select
                       disabled={!canManageUsers}
                       value={prof.roleIds?.[0] || ''}
                       onChange={(e) => handleAssignRole(prof.id, e.target.value)}
-                      className="px-3 py-1.5 border border-slate-300 rounded-lg bg-white text-xs"
+                      className="px-3 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827] text-xs"
                     >
                       {(staffData?.roles || []).map((r: any) => (
                         <option key={r.id} value={r.id}>
@@ -374,14 +374,14 @@ export function CurrencyStaffSettingsView({
           </table>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200">
-            <h2 className="text-base font-bold text-slate-900">Role Permission Matrix</h2>
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">Role Permission Matrix</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+                <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                   <th className="py-3 px-4 font-medium">Permission</th>
                   {(staffData?.roles || []).map((r: any) => (
                     <th key={r.id} className="py-3 px-4 font-medium text-center">
@@ -390,12 +390,12 @@ export function CurrencyStaffSettingsView({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {(staffData?.permissions || []).map((perm: any) => (
                   <tr key={perm.id} className="h-11">
                     <td className="py-2 px-4">
-                      <div className="font-semibold text-slate-900">{perm.label}</div>
-                      <div className="text-slate-500">{perm.description}</div>
+                      <div className="font-semibold text-slate-900 dark:text-slate-50">{perm.label}</div>
+                      <div className="text-slate-500 dark:text-slate-400">{perm.description}</div>
                     </td>
                     {(staffData?.roles || []).map((role: any) => {
                       const checked = role.permissionIds.includes(perm.id);
@@ -438,68 +438,68 @@ export function CurrencyStaffSettingsView({
 
       <form
         onSubmit={handleSaveSettings}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4"
       >
-        <h2 className="text-base font-bold text-slate-900">Storefront & Receipt Settings</h2>
+        <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">Storefront & Receipt Settings</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Store Name</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Store Name</label>
             <input
               disabled={!canManageSettings}
               value={storeName}
               onChange={(e) => setStoreName(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Contact Phone</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Contact Phone</label>
             <input
               disabled={!canManageSettings}
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
               Telegram Username
             </label>
             <input
               disabled={!canManageSettings}
               value={telegramUsername}
               onChange={(e) => setTelegramUsername(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Store Address</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Store Address</label>
             <input
               disabled={!canManageSettings}
               value={storeAddress}
               onChange={(e) => setStoreAddress(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
               Storefront Tagline
             </label>
             <input
               disabled={!canManageSettings}
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
               Receipt Footer
             </label>
             <input
               disabled={!canManageSettings}
               value={receiptFooter}
               onChange={(e) => setReceiptFooter(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
         </div>
@@ -508,7 +508,7 @@ export function CurrencyStaffSettingsView({
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800"
+              className="px-5 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200"
             >
               {saving ? 'Saving...' : 'Save Settings'}
             </button>
@@ -517,29 +517,29 @@ export function CurrencyStaffSettingsView({
       </form>
 
       {/* Audit Logs */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200">
-          <h3 className="text-base font-bold text-slate-900">System Security & Audit Logs</h3>
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">System Security & Audit Logs</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-2.5 px-4 font-medium">Timestamp</th>
                 <th className="py-2.5 px-4 font-medium">Actor</th>
                 <th className="py-2.5 px-4 font-medium">Action</th>
                 <th className="py-2.5 px-4 font-medium">Entity</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {auditLogs.map((log) => (
                 <tr key={log.id} className="h-10">
-                  <td className="py-2 px-4 font-mono text-slate-500">
+                  <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-400">
                     {new Date(log.createdAt).toLocaleString()}
                   </td>
-                  <td className="py-2 px-4 font-medium text-slate-900">{log.actorName}</td>
-                  <td className="py-2 px-4 font-mono text-slate-800">{log.action}</td>
-                  <td className="py-2 px-4 font-mono text-slate-500">{log.entityType}</td>
+                  <td className="py-2 px-4 font-medium text-slate-900 dark:text-slate-50">{log.actorName}</td>
+                  <td className="py-2 px-4 font-mono text-slate-800 dark:text-slate-100">{log.action}</td>
+                  <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-400">{log.entityType}</td>
                 </tr>
               ))}
             </tbody>

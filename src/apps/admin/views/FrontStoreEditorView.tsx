@@ -311,17 +311,17 @@ export function FrontStoreEditorView({
       )}
 
       {/* 1. Storefront Themes (5 Themes) */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 flex items-center justify-center shrink-0">
               <Palette className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
                 Front Store Theme Selector
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Choose from 5 calibrated hardware storefront themes and publish instantly.
               </p>
             </div>
@@ -330,7 +330,7 @@ export function FrontStoreEditorView({
             <button
               type="submit"
               disabled={saving || uploading}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? 'Publishing...' : 'Save Front Store'}
@@ -376,10 +376,10 @@ export function FrontStoreEditorView({
                   </div>
                   <div>
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs font-bold text-slate-900">{t.name}</span>
-                      {selected && <Check className="w-3.5 h-3.5 text-slate-900 shrink-0" />}
+                      <span className="text-xs font-bold text-slate-900 dark:text-slate-50">{t.name}</span>
+                      {selected && <Check className="w-3.5 h-3.5 text-slate-900 dark:text-slate-50 shrink-0" />}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                       {t.description}
                     </p>
                   </div>
@@ -391,12 +391,12 @@ export function FrontStoreEditorView({
       </div>
 
       {/* 2. Hero Section & Image Editor */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-        <div className="border-b border-slate-100 pb-3">
-          <h2 className="text-base font-bold text-slate-900">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+        <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
             Public Storefront Hero & Image Control
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Upload a custom hero photo, pick a studio hardware asset, or paste an image URL.
           </p>
         </div>
@@ -405,43 +405,43 @@ export function FrontStoreEditorView({
           <div className="lg:col-span-7 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                   Hero Eyebrow Text
                 </label>
                 <input
                   disabled={!canManageSettings}
                   value={config.heroEyebrow}
                   onChange={(e) => setConfig((p) => ({ ...p, heroEyebrow: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                   Fallback Primary CTA Text
                 </label>
                 <input
                   disabled={!canManageSettings}
                   value={config.heroCtaLabel}
                   onChange={(e) => setConfig((p) => ({ ...p, heroCtaLabel: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                 Hero Headline
               </label>
               <input
                 disabled={!canManageSettings}
                 value={config.heroTitle}
                 onChange={(e) => setConfig((p) => ({ ...p, heroTitle: e.target.value }))}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                 Hero Description / Subtitle
               </label>
               <textarea
@@ -452,12 +452,12 @@ export function FrontStoreEditorView({
                   setConfig((p) => ({ ...p, heroSubtitle: e.target.value }));
                   setTagline(e.target.value);
                 }}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-medium text-slate-700">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-200">
                 Hero Image URL or Uploaded Image
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -466,10 +466,10 @@ export function FrontStoreEditorView({
                   value={config.heroImageUrl}
                   onChange={(e) => setConfig((p) => ({ ...p, heroImageUrl: e.target.value }))}
                   placeholder="https://... or upload an image file"
-                  className="flex-1 px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg"
+                  className="flex-1 px-3 py-2 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
                 />
                 {canManageSettings && (
-                  <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 bg-white hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0">
+                  <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-[#111827] hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer whitespace-nowrap shrink-0">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{uploading ? 'Processing...' : 'Upload Image'}</span>
                     <input
@@ -483,14 +483,14 @@ export function FrontStoreEditorView({
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="text-xs text-slate-500">Presets:</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Presets:</span>
                 {PRESET_HERO_IMAGES.map((preset) => (
                   <button
                     key={preset.url}
                     type="button"
                     disabled={!canManageSettings}
                     onClick={() => setConfig((p) => ({ ...p, heroImageUrl: preset.url }))}
-                    className="px-2.5 py-1 text-xs border border-slate-200 rounded-md text-slate-700 hover:bg-slate-50"
+                    className="px-2.5 py-1 text-xs border border-slate-200 dark:border-slate-800 rounded-md text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60"
                   >
                     {preset.label}
                   </button>
@@ -504,7 +504,7 @@ export function FrontStoreEditorView({
                       heroImageUrl: DEFAULT_STOREFRONT_CONFIG.heroImageUrl,
                     }))
                   }
-                  className="px-2.5 py-1 text-xs border border-slate-200 rounded-md text-slate-500 hover:text-slate-800"
+                  className="px-2.5 py-1 text-xs border border-slate-200 dark:border-slate-800 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800"
                 >
                   Reset Default
                 </button>
@@ -514,7 +514,7 @@ export function FrontStoreEditorView({
 
           {/* Live Hero & Theme Preview */}
           <div className="lg:col-span-5 space-y-2">
-            <div className="text-xs font-medium text-slate-500">
+            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Live Hero & Theme Preview ({activeTheme.name})
             </div>
             <div
@@ -567,13 +567,13 @@ export function FrontStoreEditorView({
       </div>
 
       {/* 3. Storefront Action Buttons Manager (Hide / Add / Remove / Modify) */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">
               Storefront Action Buttons (Hide / Add / Remove / Modify)
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Control top navigation links, hero action buttons, product card actions, and order
               tracking visibility.
             </p>
@@ -582,7 +582,7 @@ export function FrontStoreEditorView({
             <button
               type="button"
               onClick={handleRestoreDefaultButtons}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Restore Defaults
@@ -591,8 +591,8 @@ export function FrontStoreEditorView({
         </div>
 
         {/* Built-in Product & Section Action Toggles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#182132] border border-slate-200 dark:border-slate-800">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-100">
             <input
               type="checkbox"
               disabled={!canManageSettings}
@@ -603,7 +603,7 @@ export function FrontStoreEditorView({
             />
             <span>Show Add to Cart Button</span>
           </label>
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-100">
             <input
               type="checkbox"
               disabled={!canManageSettings}
@@ -614,7 +614,7 @@ export function FrontStoreEditorView({
             />
             <span>Show Product Specs Button</span>
           </label>
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-100">
             <input
               type="checkbox"
               disabled={!canManageSettings}
@@ -625,7 +625,7 @@ export function FrontStoreEditorView({
             />
             <span>Allow Compatibility Check</span>
           </label>
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-100">
             <input
               type="checkbox"
               disabled={!canManageSettings}
@@ -640,21 +640,21 @@ export function FrontStoreEditorView({
 
         {/* Add New Action Button */}
         {canManageSettings && (
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-            <div className="text-xs font-bold text-slate-800">Add New Action Button</div>
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#182132] border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Add New Action Button</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
               <input
                 value={newBtnLabel}
                 onChange={(e) => setNewBtnLabel(e.target.value)}
                 placeholder="Button Label (e.g. Shop GPUs)"
                 aria-label="New action button label"
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               />
               <select
                 value={newBtnPlacement}
                 onChange={(e) => setNewBtnPlacement(e.target.value as StorefrontActionPlacement)}
                 aria-label="New action button placement"
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               >
                 <option value="hero">Hero CTA Area</option>
                 <option value="header">Top Header Nav</option>
@@ -663,7 +663,7 @@ export function FrontStoreEditorView({
                 value={newBtnType}
                 onChange={(e) => setNewBtnType(e.target.value as StorefrontActionType)}
                 aria-label="New action button type"
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               >
                 <option value="category">Filter Category</option>
                 <option value="scroll">Scroll to Section</option>
@@ -676,14 +676,14 @@ export function FrontStoreEditorView({
                 placeholder="Target (#catalog, gpu, https://...)"
                 aria-label="New action button target"
                 disabled={newBtnType === 'compatibility'}
-                className="px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                className="px-3 py-2 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827] disabled:bg-slate-100"
               />
               <select
                 value={newBtnVariant}
                 onChange={(e) => setNewBtnVariant(e.target.value as StorefrontActionVariant)}
                 aria-label="New action button style"
                 disabled={newBtnPlacement === 'header'}
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827] disabled:bg-slate-100"
               >
                 <option value="primary">Primary Solid</option>
                 <option value="secondary">Secondary Outline</option>
@@ -692,7 +692,7 @@ export function FrontStoreEditorView({
               <button
                 type="button"
                 onClick={handleAddActionButton}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Button
@@ -703,15 +703,15 @@ export function FrontStoreEditorView({
 
         {/* Existing Buttons List */}
         {config.actionButtons.length === 0 ? (
-          <div className="text-xs text-slate-500 py-6 text-center border border-dashed border-slate-200 rounded-xl">
+          <div className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
             All custom header/hero action buttons removed. Add a button above or restore defaults.
           </div>
         ) : (
-          <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+          <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
             {config.actionButtons.map((btn) => (
               <div
                 key={btn.id}
-                className="p-3.5 bg-white grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
+                className="p-3.5 bg-white dark:bg-[#111827] grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
               >
                 <div className="lg:col-span-3">
                   <input
@@ -721,7 +721,7 @@ export function FrontStoreEditorView({
                     onChange={(e) =>
                       handleUpdateActionButton(btn.id, { label: e.target.value })
                     }
-                    className="w-full px-2.5 py-1.5 text-xs font-semibold border border-slate-300 rounded-md"
+                    className="w-full px-2.5 py-1.5 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md"
                   />
                 </div>
                 <div className="lg:col-span-2">
@@ -734,7 +734,7 @@ export function FrontStoreEditorView({
                         placement: e.target.value as StorefrontActionPlacement,
                       })
                     }
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-700 rounded-md bg-white dark:bg-[#111827]"
                   >
                     <option value="header">Header Nav</option>
                     <option value="hero">Hero CTA</option>
@@ -750,7 +750,7 @@ export function FrontStoreEditorView({
                         actionType: e.target.value as StorefrontActionType,
                       })
                     }
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-700 rounded-md bg-white dark:bg-[#111827]"
                   >
                     <option value="scroll">Scroll Section</option>
                     <option value="category">Filter Category</option>
@@ -766,7 +766,7 @@ export function FrontStoreEditorView({
                     onChange={(e) =>
                       handleUpdateActionButton(btn.id, { target: e.target.value })
                     }
-                    className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-md disabled:bg-slate-100"
+                    className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-md disabled:bg-slate-100"
                   />
                 </div>
                 <div className="lg:col-span-3 flex items-center justify-end gap-2">
@@ -779,7 +779,7 @@ export function FrontStoreEditorView({
                         variant: e.target.value as StorefrontActionVariant,
                       })
                     }
-                    className="px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white disabled:bg-slate-100"
+                    className="px-2 py-1.5 text-xs border border-slate-300 dark:border-slate-700 rounded-md bg-white dark:bg-[#111827] disabled:bg-slate-100"
                   >
                     <option value="primary">Primary</option>
                     <option value="secondary">Secondary</option>
@@ -815,7 +815,7 @@ export function FrontStoreEditorView({
                         type="button"
                         onClick={() => handleRemoveActionButton(btn.id)}
                         aria-label={`Remove button ${btn.label}`}
-                        className="p-1.5 border border-slate-200 rounded-md text-red-600 hover:bg-red-50"
+                        className="p-1.5 border border-slate-200 dark:border-slate-800 rounded-md text-red-600 hover:bg-red-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -829,24 +829,24 @@ export function FrontStoreEditorView({
       </div>
 
       {/* 4. Storefront Promo Banners (Create / Modify / Remove) */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">
               Storefront Promotional Banners
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Create, modify, or remove visual banner cards displayed on the public storefront.
             </p>
           </div>
-          <span className="text-xs font-mono text-slate-500 tabular-nums">
+          <span className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
             {config.promoBanners.length} active
           </span>
         </div>
 
         {canManageSettings && (
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-            <div className="text-xs font-bold text-slate-800">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#182132] border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
               {editingBannerId ? 'Modify Promotional Banner' : 'Create Promotional Banner'}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -854,24 +854,24 @@ export function FrontStoreEditorView({
                 value={bannerTitle}
                 onChange={(e) => setBannerTitle(e.target.value)}
                 placeholder="Banner Title (e.g. RTX 50 Series Arrival)"
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               />
               <input
                 value={bannerSubtitle}
                 onChange={(e) => setBannerSubtitle(e.target.value)}
                 placeholder="Subtitle (e.g. Ready in Phnom Penh showroom)"
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               />
               <input
                 value={bannerCtaLabel}
                 onChange={(e) => setBannerCtaLabel(e.target.value)}
                 placeholder="Button Text (e.g. Explore GPUs)"
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               />
               <select
                 value={bannerCategorySlug}
                 onChange={(e) => setBannerCategorySlug(e.target.value)}
-                className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               >
                 <option value="">Link to All Hardware</option>
                 {categories.map((c) => (
@@ -886,9 +886,9 @@ export function FrontStoreEditorView({
                 value={bannerImageUrl}
                 onChange={(e) => setBannerImageUrl(e.target.value)}
                 placeholder="Banner image URL or upload file..."
-                className="flex-1 px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                className="flex-1 px-3 py-2 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
               />
-              <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 bg-white hover:bg-slate-100 cursor-pointer whitespace-nowrap">
+              <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap">
                 <ImageIcon className="w-3.5 h-3.5" />
                 <span>Upload Banner</span>
                 <input
@@ -901,7 +901,7 @@ export function FrontStoreEditorView({
               <button
                 type="button"
                 onClick={handleSaveBannerItem}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {editingBannerId ? 'Update Banner' : 'Add Banner'}
@@ -910,20 +910,20 @@ export function FrontStoreEditorView({
                 <button
                   type="button"
                   onClick={resetBannerForm}
-                  className="px-3 py-2 border border-slate-300 text-xs rounded-lg bg-white text-slate-600"
+                  className="px-3 py-2 border border-slate-300 dark:border-slate-700 text-xs rounded-lg bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300"
                 >
                   Cancel
                 </button>
               )}
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-slate-500">Banner Image Presets:</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Banner Image Presets:</span>
               {PRESET_HERO_IMAGES.map((preset) => (
                 <button
                   key={`banner-${preset.url}`}
                   type="button"
                   onClick={() => setBannerImageUrl(preset.url)}
-                  className="px-2 py-1 text-[11px] border border-slate-200 rounded bg-white text-slate-700 hover:bg-slate-100"
+                  className="px-2 py-1 text-[11px] border border-slate-200 dark:border-slate-800 rounded bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
                   {preset.label}
                 </button>
@@ -933,7 +933,7 @@ export function FrontStoreEditorView({
         )}
 
         {config.promoBanners.length === 0 ? (
-          <div className="text-xs text-slate-500 py-6 text-center border border-dashed border-slate-200 rounded-xl">
+          <div className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
             No custom promotional banners added yet. Add one above to showcase featured hardware drops.
           </div>
         ) : (
@@ -941,9 +941,9 @@ export function FrontStoreEditorView({
             {config.promoBanners.map((b) => (
               <div
                 key={b.id}
-                className="border border-slate-200 rounded-xl overflow-hidden flex flex-col bg-white"
+                className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col bg-white dark:bg-[#111827]"
               >
-                <div className="aspect-[16/7] bg-slate-100">
+                <div className="aspect-[16/7] bg-slate-100 dark:bg-slate-800">
                   <HardwareImage
                     src={b.imageUrl}
                     alt={b.title}
@@ -952,8 +952,8 @@ export function FrontStoreEditorView({
                 </div>
                 <div className="p-4 flex items-start justify-between gap-3">
                   <div>
-                    <div className="text-sm font-bold text-slate-900">{b.title}</div>
-                    <div className="text-xs text-slate-600 mt-0.5">{b.subtitle}</div>
+                    <div className="text-sm font-bold text-slate-900 dark:text-slate-50">{b.title}</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{b.subtitle}</div>
                     <div className="text-[11px] font-mono text-slate-400 mt-1">
                       CTA: {b.ctaLabel} {b.categorySlug ? `· /#${b.categorySlug}` : ''}
                     </div>
@@ -963,7 +963,7 @@ export function FrontStoreEditorView({
                       <button
                         type="button"
                         onClick={() => handleEditBanner(b)}
-                        className="px-2.5 py-1.5 border border-slate-200 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        className="px-2.5 py-1.5 border border-slate-200 dark:border-slate-800 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60"
                       >
                         Modify
                       </button>
@@ -971,7 +971,7 @@ export function FrontStoreEditorView({
                         type="button"
                         onClick={() => handleRemoveBanner(b.id)}
                         aria-label={`Remove banner ${b.title}`}
-                        className="p-1.5 border border-slate-200 rounded-md text-red-600 hover:bg-red-50"
+                        className="p-1.5 border border-slate-200 dark:border-slate-800 rounded-md text-red-600 hover:bg-red-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -985,45 +985,45 @@ export function FrontStoreEditorView({
       </div>
 
       {/* 5. Storefront Contact & Identity Strip */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-        <h3 className="text-base font-bold text-slate-900">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+        <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">
           Direct Hardware Desk & Identity Info
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Store Name</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Store Name</label>
             <input
               disabled={!canManageSettings}
               value={storeName}
               onChange={(e) => setStoreName(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Telegram</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Telegram</label>
             <input
               disabled={!canManageSettings}
               value={telegramUsername}
               onChange={(e) => setTelegramUsername(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Phone Number</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Phone Number</label>
             <input
               disabled={!canManageSettings}
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Address</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Address</label>
             <input
               disabled={!canManageSettings}
               value={storeAddress}
               onChange={(e) => setStoreAddress(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
         </div>
@@ -1032,7 +1032,7 @@ export function FrontStoreEditorView({
             <button
               type="submit"
               disabled={saving || uploading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? 'Publishing...' : 'Publish Front Store Changes'}

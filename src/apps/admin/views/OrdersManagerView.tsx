@@ -59,8 +59,8 @@ export function OrdersManagerView({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-x-auto">
           {(['All', 'Pending', 'Confirmed', 'Processing', 'Completed', 'Cancelled'] as const).map(
             (st) => (
               <button
@@ -69,8 +69,8 @@ export function OrdersManagerView({
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap ${
                   statusFilter === st
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-50 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {st}
@@ -78,7 +78,7 @@ export function OrdersManagerView({
             )
           )}
         </div>
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-slate-500 dark:text-slate-400">
           Stock is deducted atomically when Confirmed and restored if Cancelled post-confirmation.
         </div>
       </div>
@@ -91,22 +91,22 @@ export function OrdersManagerView({
 
       <div className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">
+          <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             No orders in {statusFilter} status.
           </div>
         ) : (
           filtered.map((order) => (
             <div
               key={order.id}
-              className="bg-white border border-slate-200 rounded-xl p-5 space-y-4"
+              className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-bold text-slate-900">
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-50">
                       {order.orderNumber}
                     </span>
-                    <span className="text-xs font-semibold text-slate-700">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                       Status: {order.status}
                     </span>
                     {order.stockDeducted && (
@@ -120,14 +120,14 @@ export function OrdersManagerView({
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-slate-500 mt-1">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                     {order.customerName} · {order.customerPhone}
                     {order.telegramUsername ? ` · @${order.telegramUsername.replace(/^@/, '')}` : ''}
                     {order.deliveryAddress ? ` · ${order.deliveryAddress}` : ''}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-lg font-bold font-mono tabular-nums text-slate-900">
+                  <div className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
                     {formatCurrencyValue(
                       order.totalAmount,
                       currency,
@@ -143,7 +143,7 @@ export function OrdersManagerView({
 
               <div className="space-y-1.5 text-xs">
                 {order.items.map((item) => (
-                  <div key={item.id} className="flex justify-between text-slate-700">
+                  <div key={item.id} className="flex justify-between text-slate-700 dark:text-slate-200">
                     <span>
                       <span className="font-mono font-semibold">{item.quantity}x</span>{' '}
                       {item.productName}{' '}
@@ -155,20 +155,20 @@ export function OrdersManagerView({
                   </div>
                 ))}
                 {order.orderNotes && (
-                  <div className="pt-1 text-slate-500 italic">Note: {order.orderNotes}</div>
+                  <div className="pt-1 text-slate-500 dark:text-slate-400 italic">Note: {order.orderNotes}</div>
                 )}
               </div>
 
               {canManageOrders &&
                 order.status !== 'Completed' &&
                 order.status !== 'Cancelled' && (
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                     {order.status === 'Pending' && (
                       <button
                         type="button"
                         disabled={busyId === order.id}
                         onClick={() => handleTransition(order.id, 'Confirmed')}
-                        className="px-3.5 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 disabled:opacity-50"
+                        className="px-3.5 py-1.5 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50"
                       >
                         Confirm Order (Deduct Stock)
                       </button>
@@ -178,7 +178,7 @@ export function OrdersManagerView({
                         type="button"
                         disabled={busyId === order.id}
                         onClick={() => handleTransition(order.id, 'Processing')}
-                        className="px-3.5 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800"
+                        className="px-3.5 py-1.5 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200"
                       >
                         Mark Processing
                       </button>

@@ -120,9 +120,9 @@ export function ExpensesReportsView({
       <div className="space-y-6">
         <form
           onSubmit={handleAddExpense}
-          className="bg-white border border-slate-200 rounded-xl p-5 space-y-4"
+          className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
         >
-          <h2 className="text-base font-bold text-slate-900">Record Operating Expense</h2>
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">Record Operating Expense</h2>
           {err && (
             <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
               {err}
@@ -132,7 +132,7 @@ export function ExpensesReportsView({
             <select
               value={catId || expenseCategories[0]?.id || ''}
               onChange={(e) => setCatId(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
             >
               {expenseCategories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -145,7 +145,7 @@ export function ExpensesReportsView({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Expense title"
-              className="sm:col-span-2 px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="sm:col-span-2 px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
             <input
               type="number"
@@ -155,7 +155,7 @@ export function ExpensesReportsView({
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="Amount (USD)"
-              className="px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div className="flex gap-3">
@@ -163,11 +163,11 @@ export function ExpensesReportsView({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Notes (optional)"
-              className="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="flex-1 px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg"
             >
               <Plus className="w-4 h-4" />
               Log Expense
@@ -175,10 +175,10 @@ export function ExpensesReportsView({
           </div>
         </form>
 
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">Date</th>
                 <th className="py-3 px-4 font-medium">Category</th>
                 <th className="py-3 px-4 font-medium">Title</th>
@@ -186,18 +186,18 @@ export function ExpensesReportsView({
                 <th className="py-3 px-4 font-medium">Notes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {expenses.map((ex) => (
-                <tr key={ex.id} className="h-11 hover:bg-slate-50">
-                  <td className="py-2 px-4 font-mono text-slate-500">
+                <tr key={ex.id} className="h-11 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                  <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-400">
                     {new Date(ex.expenseDate).toLocaleDateString()}
                   </td>
-                  <td className="py-2 px-4 text-slate-700">{ex.categoryName}</td>
-                  <td className="py-2 px-4 font-semibold text-slate-900">{ex.title}</td>
-                  <td className="py-2 px-4 text-right font-mono tabular-nums font-bold text-slate-900">
+                  <td className="py-2 px-4 text-slate-700 dark:text-slate-200">{ex.categoryName}</td>
+                  <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-50">{ex.title}</td>
+                  <td className="py-2 px-4 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-slate-50">
                     {fmt(ex.amount)}
                   </td>
-                  <td className="py-2 px-4 text-slate-500">{ex.notes || '—'}</td>
+                  <td className="py-2 px-4 text-slate-500 dark:text-slate-400">{ex.notes || '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -246,17 +246,17 @@ export function ExpensesReportsView({
   return (
     <div className="space-y-6">
       {/* Filters & Exports */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
         <form
           onSubmit={handleApplyReportFilter}
           className="flex flex-wrap items-end gap-3"
         >
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">Category</label>
             <select
               value={filterCat}
               onChange={(e) => setFilterCat(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
             >
               <option value="">All Categories</option>
               {categories.map((c) => (
@@ -267,26 +267,26 @@ export function ExpensesReportsView({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">From Date</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">From Date</label>
             <input
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">To Date</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">To Date</label>
             <input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
           <button
             type="submit"
-            className="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg"
+            className="px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg"
           >
             Apply Filters
           </button>
@@ -297,7 +297,7 @@ export function ExpensesReportsView({
               onClick={() =>
                 exportToCsv('rx-gear-inventory-report.csv', inventoryReportHeaders, inventoryReportRows)
               }
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60"
             >
               <Download className="w-3.5 h-3.5" />
               CSV
@@ -312,7 +312,7 @@ export function ExpensesReportsView({
                   inventoryReportRows
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60"
             >
               <Download className="w-3.5 h-3.5" />
               Excel
@@ -328,7 +328,7 @@ export function ExpensesReportsView({
                   inventoryReportRows
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60"
             >
               <Download className="w-3.5 h-3.5" />
               PDF
@@ -339,40 +339,40 @@ export function ExpensesReportsView({
 
       {/* Financial P&L Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <div className="text-xs text-slate-500">Selling Revenue</div>
-          <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Selling Revenue</div>
+          <div className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50 mt-1">
             {fmt(kpis.totalRevenue)}
           </div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <div className="text-xs text-slate-500">Gross Profit</div>
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Gross Profit</div>
           <div className="text-xl font-bold font-mono tabular-nums text-emerald-700 mt-1">
             {fmt(kpis.estimatedGrossProfit)}
           </div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <div className="text-xs text-slate-500">Operating Expenses + Losses</div>
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Operating Expenses + Losses</div>
           <div className="text-xl font-bold font-mono tabular-nums text-red-700 mt-1">
             {fmt(kpis.totalOperatingExpenses + kpis.totalLostValue)}
           </div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <div className="text-xs text-slate-500">Estimated Net Profit</div>
-          <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Estimated Net Profit</div>
+          <div className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50 mt-1">
             {fmt(kpis.estimatedNetProfit)}
           </div>
         </div>
       </div>
 
       {/* AI Margin & Stock Deep Analysis */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
               Executive Inventory & Margin Intelligence
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Runs deep reasoning across live valuation, shrinkage losses, and low-stock SKUs.
             </p>
           </div>
@@ -380,7 +380,7 @@ export function ExpensesReportsView({
             type="button"
             disabled={aiLoading}
             onClick={handleGenerateAiInsights}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50"
           >
             {aiLoading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -398,8 +398,8 @@ export function ExpensesReportsView({
         )}
 
         {aiInsights && (
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
-            <pre className="whitespace-pre-wrap font-sans text-xs text-slate-800 leading-relaxed">
+          <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#182132] border border-slate-200 dark:border-slate-800">
+            <pre className="whitespace-pre-wrap font-sans text-xs text-slate-800 dark:text-slate-100 leading-relaxed">
               {aiInsights}
             </pre>
           </div>
@@ -407,14 +407,14 @@ export function ExpensesReportsView({
       </div>
 
       {/* Inventory Valuation Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200">
-          <h2 className="text-base font-bold text-slate-900">Inventory Valuation Breakdown</h2>
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">Inventory Valuation Breakdown</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">SKU</th>
                 <th className="py-3 px-4 font-medium">Product</th>
                 <th className="py-3 px-4 font-medium text-right">Qty</th>
@@ -423,13 +423,13 @@ export function ExpensesReportsView({
                 <th className="py-3 px-4 font-medium text-right">Margin</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {products
                 .filter((p) => !filterCat || p.categoryId === filterCat)
                 .map((p) => (
-                  <tr key={p.id} className="h-10 hover:bg-slate-50">
-                    <td className="py-2 px-4 font-mono text-slate-600">{p.sku}</td>
-                    <td className="py-2 px-4 font-medium text-slate-900">{p.name}</td>
+                  <tr key={p.id} className="h-10 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                    <td className="py-2 px-4 font-mono text-slate-600 dark:text-slate-300">{p.sku}</td>
+                    <td className="py-2 px-4 font-medium text-slate-900 dark:text-slate-50">{p.name}</td>
                     <td className="py-2 px-4 text-right font-mono tabular-nums">
                       {p.stockQuantity}
                     </td>

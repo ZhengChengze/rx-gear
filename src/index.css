@@ -3,9 +3,19 @@
 
 @layer base {
   :root {
-    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", "Kantumruy Pro", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  html[lang="km"] {
+    --font-display: "Kantumruy Pro", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "Kantumruy Pro", "DM Sans", system-ui, sans-serif;
   }
 
   body {
@@ -14,6 +24,16 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: #f8f9fa;
     color: #0f172a;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    background-color: #090d16;
+    color: #f1f5f9;
+  }
+
+  html[lang="km"] body {
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4, .font-display {

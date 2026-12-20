@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AuthProvider } from './contexts/AuthContext';
+import { PreferencesProvider } from './contexts/PreferencesContext';
 import { AdminDashboardApp } from './apps/admin/AdminDashboardApp';
 import { StorefrontApp } from './apps/storefront/StorefrontApp';
 
@@ -34,12 +35,14 @@ export default function App() {
   };
 
   return (
-    <AuthProvider>
-      {mode === 'admin' ? (
-        <AdminDashboardApp onNavigateStorefront={() => navigateTo('storefront')} />
-      ) : (
-        <StorefrontApp onNavigateAdmin={() => navigateTo('admin')} />
-      )}
-    </AuthProvider>
+    <PreferencesProvider>
+      <AuthProvider>
+        {mode === 'admin' ? (
+          <AdminDashboardApp onNavigateStorefront={() => navigateTo('storefront')} />
+        ) : (
+          <StorefrontApp onNavigateAdmin={() => navigateTo('admin')} />
+        )}
+      </AuthProvider>
+    </PreferencesProvider>
   );
 }

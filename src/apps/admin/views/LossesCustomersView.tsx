@@ -75,17 +75,17 @@ export function LossesCustomersView({
 
   if (mode === 'customers') {
     return (
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-base font-bold text-slate-900">Customer Directory</h2>
-          <span className="text-xs font-mono text-slate-500">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">Customer Directory</h2>
+          <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
             {customers.length} customers
           </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">Name</th>
                 <th className="py-3 px-4 font-medium">Phone</th>
                 <th className="py-3 px-4 font-medium">Telegram</th>
@@ -95,20 +95,20 @@ export function LossesCustomersView({
                 <th className="py-3 px-4 font-medium text-right">Total Spend</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {customers.map((c) => (
-                <tr key={c.id} className="h-11 hover:bg-slate-50">
-                  <td className="py-2 px-4 font-semibold text-slate-900">{c.fullName}</td>
-                  <td className="py-2 px-4 font-mono text-slate-700">{c.phone}</td>
-                  <td className="py-2 px-4 text-slate-600">
+                <tr key={c.id} className="h-11 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                  <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-50">{c.fullName}</td>
+                  <td className="py-2 px-4 font-mono text-slate-700 dark:text-slate-200">{c.phone}</td>
+                  <td className="py-2 px-4 text-slate-600 dark:text-slate-300">
                     {c.telegramUsername ? `@${c.telegramUsername.replace(/^@/, '')}` : '—'}
                   </td>
-                  <td className="py-2 px-4 text-slate-600 max-w-xs truncate">
+                  <td className="py-2 px-4 text-slate-600 dark:text-slate-300 max-w-xs truncate">
                     {c.address || '—'}
                   </td>
                   <td className="py-2 px-4 text-right font-mono tabular-nums">{c.orderCount}</td>
                   <td className="py-2 px-4 text-right font-mono tabular-nums">{c.saleCount}</td>
-                  <td className="py-2 px-4 text-right font-mono tabular-nums font-semibold text-slate-900">
+                  <td className="py-2 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-50">
                     {fmt(c.totalSpent)}
                   </td>
                 </tr>
@@ -127,10 +127,10 @@ export function LossesCustomersView({
       {canManageInventory && (
         <form
           onSubmit={handleLogLoss}
-          className="bg-white border border-slate-200 rounded-xl p-5 space-y-4"
+          className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
               Record Lost or Damaged Hardware
             </h2>
             <span className="text-xs font-mono text-red-700 font-semibold">
@@ -148,7 +148,7 @@ export function LossesCustomersView({
             <select
               value={productId}
               onChange={(e) => setProductId(e.target.value)}
-              className="sm:col-span-2 px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="sm:col-span-2 px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
             >
               {products
                 .filter((p) => p.stockQuantity > 0)
@@ -161,7 +161,7 @@ export function LossesCustomersView({
             <select
               value={lossType}
               onChange={(e) => setLossType(e.target.value as any)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#111827]"
             >
               <option value="DAMAGED">DAMAGED</option>
               <option value="LOST">LOST</option>
@@ -173,7 +173,7 @@ export function LossesCustomersView({
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               placeholder="Qty"
-              className="px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="px-3 py-2 text-sm font-mono border border-slate-300 dark:border-slate-700 rounded-lg"
             />
           </div>
 
@@ -183,7 +183,7 @@ export function LossesCustomersView({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Mandatory reason (e.g. ESD failure, transit damage, missing during audit)..."
-              className="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-lg"
+              className="flex-1 px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg"
             />
             <button
               type="submit"
@@ -196,11 +196,11 @@ export function LossesCustomersView({
         </form>
       )}
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr className="bg-slate-50 dark:bg-[#182132] border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4 font-medium">Date</th>
                 <th className="py-3 px-4 font-medium">Type</th>
                 <th className="py-3 px-4 font-medium">Product</th>
@@ -211,17 +211,17 @@ export function LossesCustomersView({
                 <th className="py-3 px-4 font-medium">Staff</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {losses.map((l) => (
-                <tr key={l.id} className="h-11 hover:bg-slate-50">
-                  <td className="py-2 px-4 font-mono text-slate-500">
+                <tr key={l.id} className="h-11 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                  <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-400">
                     {new Date(l.lossDate).toLocaleDateString()}
                   </td>
                   <td className="py-2 px-4 font-mono font-semibold text-red-700">
                     {l.lossType}
                   </td>
                   <td className="py-2 px-4">
-                    <div className="font-semibold text-slate-900">{l.productName}</div>
+                    <div className="font-semibold text-slate-900 dark:text-slate-50">{l.productName}</div>
                     <div className="font-mono text-slate-400">{l.sku}</div>
                   </td>
                   <td className="py-2 px-4 text-right font-mono tabular-nums">{l.quantity}</td>
@@ -231,8 +231,8 @@ export function LossesCustomersView({
                   <td className="py-2 px-4 text-right font-mono tabular-nums font-bold text-red-700">
                     {fmt(l.totalLossValue)}
                   </td>
-                  <td className="py-2 px-4 text-slate-600">{l.reason}</td>
-                  <td className="py-2 px-4 text-slate-600">{l.staffName}</td>
+                  <td className="py-2 px-4 text-slate-600 dark:text-slate-300">{l.reason}</td>
+                  <td className="py-2 px-4 text-slate-600 dark:text-slate-300">{l.staffName}</td>
                 </tr>
               ))}
             </tbody>

@@ -25,8 +25,11 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { PreferencesControls } from '../../components/PreferencesControls';
 import { useAdminAuth } from '../../contexts/AuthContext';
+import { usePreferences } from '../../contexts/PreferencesContext';
 import { useRealtimeSync } from '../../hooks/useRealtimeSync';
+import { type TranslationKey } from '../../i18n/translations';
 import { apiUrl, readJsonOrThrow } from '../../lib/api';
 import { CurrencyCode } from '../../shared/commerce';
 import {
@@ -86,6 +89,7 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
     refreshProfile,
     hasPermission,
   } = useAdminAuth();
+  const { t } = usePreferences();
 
   const [section, setSection] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -202,8 +206,8 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center text-sm text-slate-600">
-        Verifying administrator session...
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#090D16] flex items-center justify-center text-sm text-slate-600 dark:text-slate-300">
+        {t('admin.verifying')}
       </div>
     );
   }
@@ -214,35 +218,36 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
 
   if (!isStaff) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center items-center px-6 py-12">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-8 space-y-5">
-          <div className="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#090D16] text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center px-6 py-12">
+        <div className="w-full max-w-md flex justify-end mb-3">
+          <PreferencesControls />
+        </div>
+        <div className="w-full max-w-md bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-8 space-y-5">
+          <div className="w-10 h-10 rounded-lg bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 flex items-center justify-center">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="space-y-1.5">
-            <h1 className="text-xl font-bold text-slate-900 font-display">
-              Staff Permission Required
+            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-50 font-display">
+              {t('admin.permRequired')}
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Signed in as <span className="font-mono text-slate-900">{profile.email}</span>{' '}
-              ({profile.roles.join(', ')}). Only authorized RX Gear staff or administrators can
-              open the Admin Portal.
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              {t('admin.permDesc', { email: profile.email, roles: profile.roles.join(', ') })}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
             <button
               type="button"
               onClick={onNavigateStorefront}
-              className="flex-1 px-4 py-2.5 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 whitespace-nowrap"
+              className="flex-1 px-4 py-2.5 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 whitespace-nowrap"
             >
-              Return to Storefront
+              {t('admin.backToStore')}
             </button>
             <button
               type="button"
               onClick={logout}
-              className="px-4 py-2.5 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 whitespace-nowrap"
+              className="px-4 py-2.5 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
             >
-              Sign Out
+              {t('admin.signOut')}
             </button>
           </div>
         </div>
@@ -255,10 +260,15 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
   const allConfiguredModules = mergeAdminPanelModules(activeSettings.adminPanelConfig);
   const roleFilteredModules = filterModulesForRoles(allConfiguredModules, profile.roles);
 
+  const moduleLabel = (id: string, fallback: string) => {
+    const key = `mod.${id}` as TranslationKey;
+    return id in ICON_BY_MODULE_ID ? t(key) : fallback;
+  };
+
   const visibleNavItems = [
     ...roleFilteredModules.map((mod) => ({
       id: mod.id,
-      label: mod.label,
+      label: mod.isCustom ? mod.label : moduleLabel(mod.id, mod.label),
       icon: ICON_BY_MODULE_ID[mod.id] || Wrench,
       moduleMeta: mod,
     })),
@@ -266,7 +276,7 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
       ? [
           {
             id: 'panel-control',
-            label: 'Panel Control',
+            label: t('mod.panel-control'),
             icon: Sliders,
             moduleMeta: null,
           },
@@ -277,7 +287,7 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
   const activeNav =
     visibleNavItems.find((n) => n.id === section) || visibleNavItems[0] || {
       id: 'dashboard',
-      label: 'Dashboard',
+      label: t('mod.dashboard'),
       icon: LayoutDashboard,
       moduleMeta: null,
     };
@@ -301,21 +311,21 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#090D16] text-slate-900 dark:text-slate-100 flex">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-[#0F1522] border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between">
-          <span className="font-display font-bold text-base tracking-tight text-slate-900">
-            RX Gear Admin
+        <div className="h-16 px-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span className="font-display font-bold text-base tracking-tight text-slate-900 dark:text-slate-50">
+            {t('admin.title')}
           </span>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 rounded text-slate-500"
+            className="lg:hidden p-1.5 rounded text-slate-500 dark:text-slate-400"
             aria-label="Close sidebar"
           >
             <X className="w-4 h-4" />
@@ -336,8 +346,8 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
                 }}
                 className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-slate-900 text-white'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -347,13 +357,13 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
           })}
         </nav>
 
-        <div className="p-3 border-t border-slate-200 space-y-2">
+        <div className="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
           <button
             type="button"
             onClick={onNavigateStorefront}
-            className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50"
+            className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
           >
-            <span>Open Public Storefront</span>
+            <span>{t('admin.openStore')}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -361,24 +371,27 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
-          <div className="flex items-center gap-3">
+        <header className="h-16 bg-white dark:bg-[#0F1522] border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700"
-              aria-label="Open navigation menu"
+              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+              aria-label={t('nav.openMenu')}
             >
               <Menu className="w-4 h-4" />
             </button>
-            <div className="text-sm font-medium text-slate-500">
-              Admin <span className="mx-1.5">/</span>
-              <span className="font-semibold text-slate-900">{activeNav.label}</span>
+            <div className="text-sm font-medium text-slate-500 dark:text-slate-400 truncate">
+              {t('admin.breadcrumb')} <span className="mx-1.5">/</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">{activeNav.label}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:inline-flex items-center p-0.5 bg-slate-100 rounded-lg">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <PreferencesControls compact displayClass="inline-flex md:hidden" />
+            <PreferencesControls displayClass="hidden md:inline-flex" />
+
+            <div className="hidden sm:inline-flex items-center p-0.5 bg-slate-100 dark:bg-[#182132] rounded-lg">
               {(['USD', 'KHR'] as const).map((code) => (
                 <button
                   key={code}
@@ -386,8 +399,8 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
                   onClick={() => setCurrency(code)}
                   className={`px-2.5 py-1 text-xs font-mono font-semibold rounded-md ${
                     currency === code
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-50 text-slate-900 dark:text-slate-950 shadow-xs'
+                      : 'text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {code}
@@ -399,8 +412,8 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
               <button
                 type="button"
                 onClick={markNotificationsRead}
-                aria-label="Toggle notifications"
-                className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 relative"
+                aria-label={t('admin.notifications')}
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 relative"
               >
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
@@ -411,26 +424,28 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-lg p-3 space-y-2 z-30">
-                  <div className="text-xs font-bold text-slate-900 pb-1 border-b border-slate-100">
-                    System Notifications
+                <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg p-3 space-y-2 z-30">
+                  <div className="text-xs font-bold text-slate-900 dark:text-slate-50 pb-1 border-b border-slate-100 dark:border-slate-800">
+                    {t('admin.notifications')}
                   </div>
                   {(dashboardData?.notifications || []).slice(0, 5).map((n: any) => (
-                    <div key={n.id} className="text-xs p-2 rounded bg-slate-50">
-                      <div className="font-semibold text-slate-900">{n.title}</div>
-                      <div className="text-slate-600 mt-0.5">{n.message}</div>
+                    <div key={n.id} className="text-xs p-2 rounded bg-slate-50 dark:bg-[#182132]">
+                      <div className="font-semibold text-slate-900 dark:text-slate-100">{n.title}</div>
+                      <div className="text-slate-600 dark:text-slate-300 mt-0.5">{n.message}</div>
                     </div>
                   ))}
                   {(!dashboardData?.notifications || dashboardData.notifications.length === 0) && (
-                    <div className="text-xs text-slate-500 py-3 text-center">No notifications</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">
+                      {t('admin.noNotifications')}
+                    </div>
                   )}
                 </div>
               )}
             </div>
 
-            <div className="hidden md:block text-right">
-              <div className="text-xs font-semibold text-slate-900">{profile.fullName}</div>
-              <div className="text-[11px] font-mono text-slate-500">
+            <div className="hidden xl:block text-right">
+              <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">{profile.fullName}</div>
+              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 {profile.roles.join(', ')}
               </div>
             </div>
@@ -438,15 +453,15 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
             <button
               type="button"
               onClick={logout}
-              aria-label="Sign out"
-              className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
+              aria-label={t('admin.signOut')}
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <LogOut className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-6 max-w-[1400px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 max-w-[1400px] w-full mx-auto">
           {effectiveSection === 'dashboard' && (
             <DashboardOverview
               data={dashboardData}
@@ -611,11 +626,11 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
           )}
 
           {activeCustomModule && (
-            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <div className="text-xs font-mono text-slate-500">Custom Admin Module</div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Custom Admin Module</div>
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-slate-50">
                     {activeCustomModule.customTitle || activeCustomModule.label}
                   </h2>
                 </div>
@@ -623,13 +638,13 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
                   <button
                     type="button"
                     onClick={() => setSection('panel-control')}
-                    className="px-3.5 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                    className="px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800"
                   >
                     Modify in Panel Control
                   </button>
                 )}
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap">
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
                 {activeCustomModule.customNotes ||
                   'No notes added yet. Super Admin can customize this panel from Panel Control.'}
               </p>
@@ -639,7 +654,7 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
                     href={activeCustomModule.customLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-950 text-xs font-semibold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200"
                   >
                     <span>Open Linked Resource</span>
                     <ExternalLink className="w-3.5 h-3.5" />
