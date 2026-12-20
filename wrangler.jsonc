@@ -1,18 +1,26 @@
 {
-  "name": "rx-gear",
-  "main": "worker/index.ts",
-  "compatibility_date": "2026-12-16",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "rx-store",
-      "database_id": "c19d3674-d44e-43d9-b46f-f9bdf15182e5"
-    }
-  ]
+	"name": "rx-gear",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-16",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "rx-store",
+			"database_id": "c19d3674-d44e-43d9-b46f-f9bdf15182e5"
+		},
+		{
+			"binding": "rx_store",
+			"database_name": "rx-store",
+			"database_id": "bfdbdc40-3ae3-4d02-bb11-e0921391ce65",
+			"remote": true
+		}
+	]
 }
