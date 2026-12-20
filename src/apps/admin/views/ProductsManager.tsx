@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Edit2, Plus, Search, Trash2, X } from 'lucide-react';
 import { HardwareImage } from '../../../components/HardwareImage';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import {
   calculateProductMargin,
   CurrencyCode,
@@ -180,7 +181,7 @@ export function ProductsManager({
       const url = editing ? `/api/admin/products/${editing.id}` : '/api/admin/products';
       const method = editing ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await fetch(apiUrl(url), {
         method,
         headers: {
           'Content-Type': 'application/json',
@@ -188,7 +189,7 @@ export function ProductsManager({
         },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, url);
       if (!res.ok) throw new Error(data.error || 'Failed to save product');
       await onRefresh();
       setModalOpen(false);
@@ -204,11 +205,12 @@ export function ProductsManager({
     try {
       const token = await getToken();
       if (!token) return;
-      const res = await fetch(`/api/admin/products/${p.id}`, {
+      const path = `/api/admin/products/${p.id}`;
+      const res = await fetch(apiUrl(path), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, path);
       if (!res.ok) throw new Error(data.error);
       await onRefresh();
     } catch (error: any) {

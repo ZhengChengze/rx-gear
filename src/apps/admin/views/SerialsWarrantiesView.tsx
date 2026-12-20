@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import { ProductItem } from '../../../types/catalog';
 
 interface SerialsWarrantiesViewProps {
@@ -32,7 +33,7 @@ export function SerialsWarrantiesView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/serials', {
+      const res = await fetch(apiUrl('/api/admin/serials'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -40,7 +41,7 @@ export function SerialsWarrantiesView({
         },
         body: JSON.stringify({ productId, serialNumber, notes }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/serials');
       if (!res.ok) throw new Error(data.error);
       setSerialNumber('');
       setNotes('');
@@ -53,7 +54,7 @@ export function SerialsWarrantiesView({
   const handleUpdateWarranty = async (id: string, status: string) => {
     const token = await getToken();
     if (!token) return;
-    await fetch(`/api/admin/warranties/${id}`, {
+    await fetch(apiUrl(`/api/admin/warranties/${id}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',

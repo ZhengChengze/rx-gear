@@ -9,6 +9,7 @@ import {
   Trash2,
   UserPlus,
 } from 'lucide-react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import {
   AdminPanelModuleItem,
   mergeAdminPanelModules,
@@ -142,7 +143,7 @@ export function SuperAdminPanelView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated.');
-      const res = await fetch('/api/admin/super/panel-config', {
+      const res = await fetch(apiUrl('/api/admin/super/panel-config'), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -150,7 +151,7 @@ export function SuperAdminPanelView({
         },
         body: JSON.stringify({ modules }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/super/panel-config');
       if (!res.ok) throw new Error(data.error || 'Failed to save panel control config.');
       await onRefresh();
       setMsg('Admin Panel sidebar modules and permissions updated.');
@@ -169,7 +170,7 @@ export function SuperAdminPanelView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated.');
-      const res = await fetch('/api/admin/super/users', {
+      const res = await fetch(apiUrl('/api/admin/super/users'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -183,7 +184,7 @@ export function SuperAdminPanelView({
           isActive: true,
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/super/users');
       if (!res.ok) throw new Error(data.error || 'Failed to create account.');
       setNewUserName('');
       setNewUserEmail('');
@@ -213,7 +214,7 @@ export function SuperAdminPanelView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated.');
-      const res = await fetch(`/api/admin/super/users/${userId}`, {
+      const res = await fetch(apiUrl(`/api/admin/super/users/${userId}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -227,7 +228,7 @@ export function SuperAdminPanelView({
           ...(editUserPassword.length >= 4 ? { password: editUserPassword } : {}),
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, `/api/admin/super/users/${userId}`);
       if (!res.ok) throw new Error(data.error || 'Failed to modify account.');
       setEditingUserId(null);
       await onRefresh();
@@ -246,11 +247,11 @@ export function SuperAdminPanelView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated.');
-      const res = await fetch(`/api/admin/super/users/${userId}`, {
+      const res = await fetch(apiUrl(`/api/admin/super/users/${userId}`), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, `/api/admin/super/users/${userId}`);
       if (!res.ok) throw new Error(data.error || 'Failed to delete account.');
       await onRefresh();
       setMsg(`Removed account ${email}.`);
@@ -272,11 +273,11 @@ export function SuperAdminPanelView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated.');
-      const res = await fetch('/api/admin/super/reset-data', {
+      const res = await fetch(apiUrl('/api/admin/super/reset-data'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/super/reset-data');
       if (!res.ok) throw new Error(data.error || 'Failed to reset system data.');
       setResetConfirmChecked(false);
       await onRefresh();

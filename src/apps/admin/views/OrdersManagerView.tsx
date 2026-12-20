@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import { CurrencyCode, formatCurrencyValue, OrderStatus } from '../../../shared/commerce';
 import { OrderRecord } from '../../../types/catalog';
 
@@ -34,7 +35,8 @@ export function OrdersManagerView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch(`/api/admin/orders/${orderId}/status`, {
+      const path = `/api/admin/orders/${orderId}/status`;
+      const res = await fetch(apiUrl(path), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -42,7 +44,7 @@ export function OrdersManagerView({
         },
         body: JSON.stringify({ status: targetStatus }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, path);
       if (!res.ok) throw new Error(data.error || 'Failed to update order status.');
       await onRefresh();
     } catch (err: any) {

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import { BrandItem, CategoryItem } from '../../../types/catalog';
 
 interface CatalogTaxonomyViewProps {
@@ -36,7 +37,7 @@ export function CatalogTaxonomyView({
         mode === 'categories'
           ? { name, description: extra }
           : { name, website: extra };
-      const res = await fetch(endpoint, {
+      const res = await fetch(apiUrl(endpoint), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -44,7 +45,7 @@ export function CatalogTaxonomyView({
         },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, endpoint);
       if (!res.ok) throw new Error(data.error);
       setName('');
       setExtra('');
@@ -63,11 +64,11 @@ export function CatalogTaxonomyView({
       if (!token) return;
       const endpoint =
         mode === 'categories' ? `/api/admin/categories/${id}` : `/api/admin/brands/${id}`;
-      const res = await fetch(endpoint, {
+      const res = await fetch(apiUrl(endpoint), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, endpoint);
       if (!res.ok) throw new Error(data.error);
       await onRefresh();
     } catch (err: any) {

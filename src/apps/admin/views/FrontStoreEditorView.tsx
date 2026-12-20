@@ -12,6 +12,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { HardwareImage } from '../../../components/HardwareImage';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import {
   DEFAULT_STOREFRONT_ACTION_BUTTONS,
   DEFAULT_STOREFRONT_CONFIG,
@@ -267,7 +268,7 @@ export function FrontStoreEditorView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated.');
-      const res = await fetch('/api/admin/settings', {
+      const res = await fetch(apiUrl('/api/admin/settings'), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -282,7 +283,7 @@ export function FrontStoreEditorView({
           storefrontConfig: config,
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/settings');
       if (!res.ok) throw new Error(data.error || 'Failed to save storefront settings.');
       await onRefresh();
       setMsg('Front Store theme, action buttons, and banners published to public storefront.');

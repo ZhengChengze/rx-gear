@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useAdminAuth } from '../../contexts/AuthContext';
 import { useRealtimeSync } from '../../hooks/useRealtimeSync';
+import { apiUrl, readJsonOrThrow } from '../../lib/api';
 import { CurrencyCode } from '../../shared/commerce';
 import {
   RX_GEAR_DEFAULT_INFO,
@@ -146,34 +147,34 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
         currRes,
         setRes,
       ] = await Promise.all([
-        fetch(`/api/admin/dashboard?${qs.toString()}`, { headers }),
-        fetch('/api/admin/products', { headers }),
-        fetch('/api/admin/stock-movements', { headers }),
-        fetch('/api/admin/sales', { headers }),
-        fetch('/api/admin/orders', { headers }),
-        fetch('/api/admin/losses', { headers }),
-        fetch('/api/admin/customers', { headers }),
-        fetch('/api/admin/serials', { headers }),
-        fetch('/api/admin/expenses', { headers }),
-        fetch('/api/admin/currency', { headers }),
-        fetch('/api/admin/settings', { headers }),
+        fetch(apiUrl(`/api/admin/dashboard?${qs.toString()}`), { headers }),
+        fetch(apiUrl('/api/admin/products'), { headers }),
+        fetch(apiUrl('/api/admin/stock-movements'), { headers }),
+        fetch(apiUrl('/api/admin/sales'), { headers }),
+        fetch(apiUrl('/api/admin/orders'), { headers }),
+        fetch(apiUrl('/api/admin/losses'), { headers }),
+        fetch(apiUrl('/api/admin/customers'), { headers }),
+        fetch(apiUrl('/api/admin/serials'), { headers }),
+        fetch(apiUrl('/api/admin/expenses'), { headers }),
+        fetch(apiUrl('/api/admin/currency'), { headers }),
+        fetch(apiUrl('/api/admin/settings'), { headers }),
       ]);
 
-      if (dashRes.ok) setDashboardData(await dashRes.json());
-      if (prodRes.ok) setCatalog(await prodRes.json());
-      if (movRes.ok) setMovements((await movRes.json()).movements || []);
-      if (salesRes.ok) setSalesData(await salesRes.json());
-      if (ordRes.ok) setOrdersData((await ordRes.json()).orders || []);
-      if (lossRes.ok) setLossesData((await lossRes.json()).losses || []);
-      if (custRes.ok) setCustomersData((await custRes.json()).customers || []);
-      if (serRes.ok) setSerialsData(await serRes.json());
-      if (expRes.ok) setExpensesData(await expRes.json());
-      if (currRes.ok) setCurrencyData(await currRes.json());
-      if (setRes.ok) setAuditLogs((await setRes.json()).auditLogs || []);
+      if (dashRes.ok) setDashboardData(await readJsonOrThrow(dashRes, '/api/admin/dashboard'));
+      if (prodRes.ok) setCatalog(await readJsonOrThrow(prodRes, '/api/admin/products'));
+      if (movRes.ok) setMovements((await readJsonOrThrow(movRes, '/api/admin/stock-movements')).movements || []);
+      if (salesRes.ok) setSalesData(await readJsonOrThrow(salesRes, '/api/admin/sales'));
+      if (ordRes.ok) setOrdersData((await readJsonOrThrow(ordRes, '/api/admin/orders')).orders || []);
+      if (lossRes.ok) setLossesData((await readJsonOrThrow(lossRes, '/api/admin/losses')).losses || []);
+      if (custRes.ok) setCustomersData((await readJsonOrThrow(custRes, '/api/admin/customers')).customers || []);
+      if (serRes.ok) setSerialsData(await readJsonOrThrow(serRes, '/api/admin/serials'));
+      if (expRes.ok) setExpensesData(await readJsonOrThrow(expRes, '/api/admin/expenses'));
+      if (currRes.ok) setCurrencyData(await readJsonOrThrow(currRes, '/api/admin/currency'));
+      if (setRes.ok) setAuditLogs((await readJsonOrThrow(setRes, '/api/admin/settings')).auditLogs || []);
 
       if (hasPermission('manage_users')) {
-        const stRes = await fetch('/api/admin/staff', { headers });
-        if (stRes.ok) setStaffData(await stRes.json());
+        const stRes = await fetch(apiUrl('/api/admin/staff'), { headers });
+        if (stRes.ok) setStaffData(await readJsonOrThrow(stRes, '/api/admin/staff'));
       }
     },
     [getToken, hasPermission]
@@ -290,7 +291,7 @@ export function AdminDashboardApp({ onNavigateStorefront }: AdminDashboardAppPro
     if (unreadCount > 0) {
       const token = await getToken();
       if (token) {
-        await fetch('/api/admin/notifications/read', {
+        await fetch(apiUrl('/api/admin/notifications/read'), {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` },
         });

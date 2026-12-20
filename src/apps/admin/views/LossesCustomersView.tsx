@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import { CurrencyCode, formatCurrencyValue } from '../../../shared/commerce';
 import { ProductItem } from '../../../types/catalog';
 
@@ -46,7 +47,7 @@ export function LossesCustomersView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/inventory/move', {
+      const res = await fetch(apiUrl('/api/admin/inventory/move'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -60,7 +61,7 @@ export function LossesCustomersView({
           notes: reason,
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/inventory/move');
       if (!res.ok) throw new Error(data.error);
       setReason('');
       setQuantity('1');

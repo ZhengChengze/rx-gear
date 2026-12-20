@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Receipt, RotateCcw, Trash2, X } from 'lucide-react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import {
   calculateSaleLineTotals,
   CurrencyCode,
@@ -89,7 +90,7 @@ export function PosSalesView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/sales', {
+      const res = await fetch(apiUrl('/api/admin/sales'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -109,7 +110,7 @@ export function PosSalesView({
           })),
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/sales');
       if (!res.ok) throw new Error(data.error || 'Failed to record sale.');
       setReceiptModal(data.sale);
       setSaleLines([]);
@@ -132,7 +133,7 @@ export function PosSalesView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/refunds', {
+      const res = await fetch(apiUrl('/api/admin/refunds'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -146,7 +147,7 @@ export function PosSalesView({
           canResell,
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/refunds');
       if (!res.ok) throw new Error(data.error);
       setRefundOpen(false);
       setRefundReason('');

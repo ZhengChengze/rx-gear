@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import { CurrencyCode } from '../../../shared/commerce';
 import { StoreSettingsData } from '../../../types/catalog';
 
@@ -59,7 +60,7 @@ export function CurrencyStaffSettingsView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/currency/rate', {
+      const res = await fetch(apiUrl('/api/admin/currency/rate'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -73,7 +74,7 @@ export function CurrencyStaffSettingsView({
           notes: rateNotes || 'Manual exchange rate update',
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/currency/rate');
       if (!res.ok) throw new Error(data.error);
       setMsg('Exchange rate and storefront currency configuration saved.');
       setRateNotes('');
@@ -93,7 +94,7 @@ export function CurrencyStaffSettingsView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/settings', {
+      const res = await fetch(apiUrl('/api/admin/settings'), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -108,7 +109,7 @@ export function CurrencyStaffSettingsView({
           receiptFooter,
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/settings');
       if (!res.ok) throw new Error(data.error);
       setMsg('Store settings saved.');
       await onRefresh();
@@ -124,7 +125,7 @@ export function CurrencyStaffSettingsView({
     try {
       const token = await getToken();
       if (!token) return;
-      const res = await fetch('/api/admin/staff/role', {
+      const res = await fetch(apiUrl('/api/admin/staff/role'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -132,7 +133,7 @@ export function CurrencyStaffSettingsView({
         },
         body: JSON.stringify({ profileId, roleId }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/staff/role');
       if (!res.ok) throw new Error(data.error);
       await onRefresh();
     } catch (error: any) {
@@ -152,7 +153,7 @@ export function CurrencyStaffSettingsView({
     try {
       const token = await getToken();
       if (!token) return;
-      const res = await fetch('/api/admin/staff/permissions', {
+      const res = await fetch(apiUrl('/api/admin/staff/permissions'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -160,7 +161,7 @@ export function CurrencyStaffSettingsView({
         },
         body: JSON.stringify({ roleId, permissionIds: nextIds }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/staff/permissions');
       if (!res.ok) throw new Error(data.error);
       await onRefresh();
     } catch (error: any) {

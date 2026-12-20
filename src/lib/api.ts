@@ -29,3 +29,12 @@ export function nonJsonApiError(path: string, status?: number): string {
   const suffix = status ? ` (HTTP ${status})` : '';
   return `Server returned non-JSON data from ${path}${suffix}. Ensure the Node backend is running and /api/* is proxied (or set VITE_API_BASE_URL).`;
 }
+
+export async function readJsonOrThrow<T = any>(res: Response, path: string): Promise<T> {
+  const data = await readJsonSafe<T>(res);
+  if (data === null) {
+    throw new Error(nonJsonApiError(path, res.status));
+  }
+  return data;
+}
+

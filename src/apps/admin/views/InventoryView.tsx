@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpDown, Search, X } from 'lucide-react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import { MovementType } from '../../../shared/commerce';
 import { ProductItem, StockMovementRecord } from '../../../types/catalog';
 
@@ -66,7 +67,7 @@ export function InventoryView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/inventory/move', {
+      const res = await fetch(apiUrl('/api/admin/inventory/move'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -80,7 +81,7 @@ export function InventoryView({
           notes: notes || undefined,
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/inventory/move');
       if (!res.ok) throw new Error(data.error || 'Failed to record stock movement.');
       await onRefresh();
       setModalProduct(null);

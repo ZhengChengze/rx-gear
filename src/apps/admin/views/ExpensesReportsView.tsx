@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Download, Loader2, Plus, Sparkles } from 'lucide-react';
+import { apiUrl, readJsonOrThrow } from '../../../lib/api';
 import { CurrencyCode, formatCurrencyValue } from '../../../shared/commerce';
 import { CategoryItem, ProductItem } from '../../../types/catalog';
 import { exportToCsv, exportToExcel, exportToPdf } from '../../../utils/exportReports';
@@ -60,7 +61,7 @@ export function ExpensesReportsView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/expenses', {
+      const res = await fetch(apiUrl('/api/admin/expenses'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -74,7 +75,7 @@ export function ExpensesReportsView({
           notes: notes || null,
         }),
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/expenses');
       if (!res.ok) throw new Error(data.error);
       setTitle('');
       setAmount('');
@@ -100,11 +101,11 @@ export function ExpensesReportsView({
     try {
       const token = await getToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch('/api/admin/ai-insights', {
+      const res = await fetch(apiUrl('/api/admin/ai-insights'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
-      const data = await res.json();
+      const data = await readJsonOrThrow(res, '/api/admin/ai-insights');
       if (!res.ok) throw new Error(data.error);
       setAiInsights(data.analysis);
     } catch (error: any) {
