@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
+import { apiUrl } from '../lib/api';
 
 export function useRealtimeSync(onDomainEvent: (eventType: string) => void) {
   useEffect(() => {
-    const source = new EventSource('/api/events/stream');
+    const source = new EventSource(apiUrl('/api/events/stream'));
     source.onmessage = (msg) => {
       try {
         const parsed = JSON.parse(msg.data);

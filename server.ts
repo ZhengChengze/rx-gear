@@ -84,6 +84,26 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '8mb' }));
 
+  const allowedOrigins = (process.env.ALLOWED_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (allowedOrigins.length > 0) {
+    app.use('/api', (req, res, next) => {
+      const origin = req.headers.origin;
+      if (origin && (allowedOrigins.includes('*') || allowedOrigins.includes(origin))) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+      }
+      if (req.method === 'OPTIONS') {
+        return res.status(204).end();
+      }
+      next();
+    });
+  }
+
   // Healthcheck
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'rx-gear' });
@@ -1556,6 +1576,11 @@ async function startServer() {
       }
     }
   );
+
+  // Return JSON 404 for any unmatched /api/* route instead of falling through to HTML
+  app.use('/api', (req, res) => {
+    res.status(404).json({ error: `API route not found: ${req.method} ${req.originalUrl}` });
+  });
 
   // ============================================================================
   // VITE MIDDLEWARE (DEV) OR STATIC DIST SERVING (PROD)

@@ -15,6 +15,7 @@ import {
 import { HardwareImage } from '../../components/HardwareImage';
 import { useAdminAuth } from '../../contexts/AuthContext';
 import { useRealtimeSync } from '../../hooks/useRealtimeSync';
+import { apiUrl, nonJsonApiError, readJsonSafe } from '../../lib/api';
 import { CurrencyCode, formatCurrencyValue } from '../../shared/commerce';
 import {
   RX_GEAR_DEFAULT_INFO,
@@ -89,9 +90,10 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
 
   const loadBootstrap = useCallback(async (preserveCurrencyChoice = false) => {
     try {
-      const res = await fetch('/api/storefront/bootstrap');
-      if (!res.ok) throw new Error('Failed to load storefront catalog.');
-      const data = await res.json();
+      const res = await fetch(apiUrl('/api/storefront/bootstrap'));
+      const data = await readJsonSafe<any>(res);
+      if (!data) throw new Error(nonJsonApiError('/api/storefront/bootstrap', res.status));
+      if (!res.ok) throw new Error(data.error || 'Failed to load storefront catalog.');
       setSettings(data.settings);
       setExchangeRate(data.exchangeRate || 4100);
       if (!preserveCurrencyChoice && data.settings?.storefrontCurrency) {
@@ -229,10 +231,10 @@ export function StorefrontApp({ onNavigateAdmin }: StorefrontAppProps) {
     setTrackError(null);
     setTrackedOrder(null);
     try {
-      const res = await fetch(
-        `/api/storefront/orders/${encodeURIComponent(trackInput.trim())}`
-      );
-      const data = await res.json();
+      const path = `/api/storefront/orders/${encodeURIComponent(trackInput.trim())}`;
+      const res = await fetch(apiUrl(path));
+      const data = await readJsonSafe<any>(res);
+      if (!data) throw new Error(nonJsonApiError(path, res.status));
       if (!res.ok) throw new Error(data.error || 'Order not found.');
       setTrackedOrder(data.order);
     } catch (err: any) {

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Lock, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { HardwareImage } from '../../components/HardwareImage';
 import { useAdminAuth } from '../../contexts/AuthContext';
+import { apiUrl, nonJsonApiError, readJsonSafe } from '../../lib/api';
 import { CurrencyCode, formatCurrencyValue } from '../../shared/commerce';
 import { OrderRecord, ProductItem } from '../../types/catalog';
 
@@ -69,7 +70,7 @@ export function CartCheckoutDrawer({
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/storefront/orders', {
+      const res = await fetch(apiUrl('/api/storefront/orders'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -88,10 +89,13 @@ export function CartCheckoutDrawer({
           })),
         }),
       });
-      const data = await res.json();
+      const data = await readJsonSafe<any>(res);
       if (res.status === 401) {
         onRequireLogin('Your session expired. Please sign in to place your order.');
         return;
+      }
+      if (!data) {
+        throw new Error(nonJsonApiError('/api/storefront/orders', res.status));
       }
       if (!res.ok) {
         throw new Error(data.error || 'Could not submit order.');

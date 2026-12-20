@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
+import { apiUrl, nonJsonApiError, readJsonSafe } from '../lib/api';
 import { auth, googleAuthProvider } from '../lib/firebase';
 import { isStaffOrAdminProfile } from '../shared/storeConfig';
 import { AdminProfile, StoreSettingsData } from '../types/catalog';
@@ -30,12 +31,20 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-async function parseJsonSafe(res: Response): Promise<any> {
-  const contentType = res.headers.get('content-type') || '';
-  if (!contentType.includes('application/json')) {
-    return null;
+function formatFirebaseAuthError(err: any): string {
+  const code = err?.code || '';
+  const msg = String(err?.message || '');
+  if (code === 'auth/unauthorized-domain' || msg.includes('auth/unauthorized-domain')) {
+    const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+    return `Google Sign-In is blocked for "${host}". Add it in Firebase Console → Authentication → Settings → Authorized domains, or sign in with Email & Password below.`;
   }
-  return await res.json().catch(() => null);
+  if (code === 'auth/popup-blocked') {
+    return 'Google Sign-In popup was blocked by your browser. Please allow popups for this site and try again.';
+  }
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+    return 'Google Sign-In was cancelled.';
+  }
+  return msg || 'Google sign-in was cancelled or failed.';
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -50,20 +59,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authError, setAuthError] = useState<string | null>(null);
 
   const loadProfileByToken = useCallback(async (token: string): Promise<AdminProfile> => {
-    const res = await fetch('/api/auth/me', {
+    const res = await fetch(apiUrl('/api/auth/me'), {
       headers: { Authorization: `Bearer ${token}` },
     });
-    const body = await parseJsonSafe(res);
-    if (!res.ok) {
-      throw new Error(
-        body?.error ||
-          (body === null
-            ? 'Server returned an unexpected non-JSON response from /api/auth/me.'
-            : 'Failed to verify account session.')
-      );
+    const body = await readJsonSafe<any>(res);
+    if (!body) {
+      throw new Error(nonJsonApiError('/api/auth/me', res.status));
     }
-    if (!body?.profile) {
-      throw new Error('Server returned an unexpected non-JSON response from /api/auth/me.');
+    if (!res.ok) {
+      throw new Error(body.error || 'Failed to verify account session.');
+    }
+    if (!body.profile) {
+      throw new Error('Failed to verify account session.');
     }
     setProfile(body.profile);
     setSettings(body.settings);
@@ -107,7 +114,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLocalToken(null);
       return await loadAuthenticatedProfile(cred.user);
     } catch (err: any) {
-      setAuthError(err.message || 'Google sign-in was cancelled or failed.');
+      setAuthError(formatFirebaseAuthError(err));
       return null;
     }
   };
@@ -118,14 +125,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   ): Promise<AdminProfile> => {
     setAuthError(null);
     try {
-      const res = await fetch('/api/auth/local-login', {
+      const res = await fetch(apiUrl('/api/auth/local-login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
-      const data = await parseJsonSafe(res);
+      const data = await readJsonSafe<any>(res);
       if (!data) {
-        throw new Error('Auth API did not return JSON. Ensure the Node backend is running and /api/* is proxied.');
+        throw new Error(nonJsonApiError('/api/auth/local-login', res.status));
       }
       if (!res.ok || !data.token) {
         throw new Error(data.error || 'Invalid email or password.');
@@ -147,14 +154,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   ): Promise<AdminProfile> => {
     setAuthError(null);
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await fetch(apiUrl('/api/auth/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(input),
       });
-      const data = await parseJsonSafe(res);
+      const data = await readJsonSafe<any>(res);
       if (!data) {
-        throw new Error('Auth API did not return JSON. Ensure the Node backend is running and /api/* is proxied.');
+        throw new Error(nonJsonApiError('/api/auth/register', res.status));
       }
       if (!res.ok || !data.token) {
         throw new Error(data.error || 'Could not create account.');

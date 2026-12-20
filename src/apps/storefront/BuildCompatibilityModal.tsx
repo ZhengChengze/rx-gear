@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Cpu, Loader2, X } from 'lucide-react';
+import { apiUrl, nonJsonApiError, readJsonSafe } from '../../lib/api';
 
 interface BuildCompatibilityModalProps {
   open: boolean;
@@ -21,12 +22,13 @@ export function BuildCompatibilityModal({ open, onClose }: BuildCompatibilityMod
     setLoading(true);
     setErrorMsg(null);
     try {
-      const res = await fetch('/api/storefront/ai-compatibility', {
+      const res = await fetch(apiUrl('/api/storefront/ai-compatibility'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question }),
       });
-      const data = await res.json();
+      const data = await readJsonSafe<any>(res);
+      if (!data) throw new Error(nonJsonApiError('/api/storefront/ai-compatibility', res.status));
       if (!res.ok) throw new Error(data.error || 'Analysis failed.');
       setResult(data.analysis);
     } catch (err: any) {
