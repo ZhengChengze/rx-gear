@@ -5,6 +5,72 @@ export type StorefrontThemeId =
   | 'ember-forge'
   | 'cobalt-precision';
 
+export type StoreShopMode = 'accessories-shop' | 'account-shop';
+
+export interface StoreShopModeSpec {
+  id: StoreShopMode;
+  name: string;
+  tagline: string;
+  description: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  defaultHeroImageUrl: string;
+  featuredCategories: string[];
+  recommendedThemeId: StorefrontThemeId;
+  accentLight: string;
+  accentDark: string;
+  primaryBtnLight: string;
+  primaryBtnDark: string;
+  activeTabLight: string;
+  activeTabDark: string;
+}
+
+export const STORE_SHOP_MODES: Record<StoreShopMode, StoreShopModeSpec> = {
+  'accessories-shop': {
+    id: 'accessories-shop',
+    name: 'Accessories Shop',
+    tagline: 'Mechanical keyboards, ultra-light mice, desk mats & audio gear.',
+    description: 'Focus on physical gaming & desk accessories like keyboards, mice, mousepads, headsets, and cables.',
+    heroEyebrow: 'Curated Desk & Gaming Peripherals',
+    heroTitle: 'Tactile gear built for focus and play.',
+    heroSubtitle: 'Mechanical keyboards, wireless gaming mice, stitched mousepads, and audio essentials ready to ship.',
+    defaultHeroImageUrl: '/src/assets/images/hero_accessories_shop_1797816001806.jpg',
+    featuredCategories: ['Keyboard', 'Mouse', 'Mousepad', 'Headset', 'Cables'],
+    recommendedThemeId: 'clean-light',
+    accentLight: 'text-slate-900',
+    accentDark: 'text-slate-100',
+    primaryBtnLight: 'bg-slate-900 text-white hover:bg-slate-800',
+    primaryBtnDark: 'bg-slate-50 text-slate-950 hover:bg-slate-200',
+    activeTabLight: 'bg-white text-slate-900 shadow-xs',
+    activeTabDark: 'bg-slate-50 text-slate-950 shadow-xs',
+  },
+  'account-shop': {
+    id: 'account-shop',
+    name: 'Account Shop',
+    tagline: 'Game top-ups, software licenses, gift cards & Steam balance.',
+    description: 'Focus on digital accounts & credits like Valorant, MLBB, Free Fire, Steam balance, gift cards, and antivirus keys.',
+    heroEyebrow: 'Instant Digital Accounts & Top-Ups',
+    heroTitle: 'Game credits, keys & accounts delivered fast.',
+    heroSubtitle: 'Valorant, MLBB, Free Fire, Steam balance, gift cards, and verified antivirus & software licenses.',
+    defaultHeroImageUrl: '/src/assets/images/hero_account_shop_1797816004727.jpg',
+    featuredCategories: ['Valorant', 'MLBB', 'Free Fire', 'Steam Balance', 'Antivirus', 'Gift Cards'],
+    recommendedThemeId: 'obsidian-dark',
+    accentLight: 'text-indigo-700',
+    accentDark: 'text-cyan-300',
+    primaryBtnLight: 'bg-indigo-600 text-white hover:bg-indigo-700',
+    primaryBtnDark: 'bg-indigo-500 text-white hover:bg-indigo-400',
+    activeTabLight: 'bg-indigo-600 text-white shadow-xs',
+    activeTabDark: 'bg-indigo-500 text-white shadow-xs',
+  },
+};
+
+export const BUILT_IN_HERO_URLS = new Set<string>([
+  '/src/assets/images/hero_pc_hardware_1794829216467.jpg',
+  '/src/assets/images/hero_accessories_shop_1797816001806.jpg',
+  '/src/assets/images/hero_account_shop_1797816004727.jpg',
+]);
+
 export interface StorefrontThemeSpec {
   id: StorefrontThemeId;
   name: string;
@@ -249,6 +315,7 @@ export interface StorefrontActionButton {
 }
 
 export interface StorefrontConfigData {
+  shopMode: StoreShopMode;
   themeId: StorefrontThemeId;
   heroEyebrow: string;
   heroTitle: string;
@@ -337,11 +404,12 @@ export const DEFAULT_STOREFRONT_ACTION_BUTTONS: StorefrontActionButton[] = [
 ];
 
 export const DEFAULT_STOREFRONT_CONFIG: StorefrontConfigData = {
+  shopMode: 'accessories-shop',
   themeId: 'clean-light',
   heroEyebrow: 'Phnom Penh Workstation & Component Supply',
   heroTitle: 'Precision PC hardware, live showroom stock.',
   heroSubtitle: 'Precision Workstations, Flagship GPUs & Custom Peripherals',
-  heroImageUrl: '/src/assets/images/hero_pc_hardware_1794829216467.jpg',
+  heroImageUrl: '/src/assets/images/hero_accessories_shop_1797816001806.jpg',
   heroCtaLabel: 'Browse Hardware',
   showCompatibilityCheck: true,
   showTrackOrder: true,
@@ -377,6 +445,22 @@ export function resolveStorefrontTheme(themeId: unknown): StorefrontThemeSpec {
     return STOREFRONT_THEMES[themeId as StorefrontThemeId];
   }
   return STOREFRONT_THEMES['clean-light'];
+}
+
+export function resolveShopMode(mode: unknown): StoreShopModeSpec {
+  if (typeof mode === 'string' && mode in STORE_SHOP_MODES) {
+    return STORE_SHOP_MODES[mode as StoreShopMode];
+  }
+  return STORE_SHOP_MODES['accessories-shop'];
+}
+
+export function resolveEffectiveHeroImage(config: Pick<StorefrontConfigData, 'shopMode' | 'heroImageUrl'>): string {
+  const modeSpec = resolveShopMode(config.shopMode);
+  const url = (config.heroImageUrl || '').trim();
+  if (!url || BUILT_IN_HERO_URLS.has(url)) {
+    return modeSpec.defaultHeroImageUrl;
+  }
+  return url;
 }
 
 export function isStaffOrAdminProfile(
@@ -451,6 +535,7 @@ export function mergeStorefrontConfig(raw: unknown): StorefrontConfigData {
       : DEFAULT_STOREFRONT_CONFIG.showCompatibilityCheck;
 
   return {
+    shopMode: resolveShopMode(obj.shopMode).id,
     themeId: resolveStorefrontTheme(obj.themeId).id,
     heroEyebrow: obj.heroEyebrow?.trim() || DEFAULT_STOREFRONT_CONFIG.heroEyebrow,
     heroTitle: obj.heroTitle?.trim() || DEFAULT_STOREFRONT_CONFIG.heroTitle,

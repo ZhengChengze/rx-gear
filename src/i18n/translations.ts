@@ -31,9 +31,11 @@ const EN = {
   'common.or': 'or',
 
   // Navigation & Header
+  'nav.home': 'Home',
   'nav.catalog': 'Catalog',
   'nav.categories': 'Categories',
   'nav.trackOrder': 'Track Order',
+  'nav.options': 'Options',
   'nav.adminPortal': 'Admin Portal',
   'nav.login': 'Login',
   'nav.logout': 'Logout',
@@ -41,6 +43,56 @@ const EN = {
   'nav.cart': 'Cart ({count})',
   'nav.openMenu': 'Open navigation menu',
   'nav.closeMenu': 'Close navigation menu',
+
+  // Shop Modes (Accessories Shop vs Account Shop)
+  'shop.accessories.name': 'Accessories Shop',
+  'shop.accessories.eyebrow': 'Curated Desk & Gaming Peripherals',
+  'shop.accessories.title': 'Tactile gear built for focus and play.',
+  'shop.accessories.subtitle': 'Mechanical keyboards, wireless gaming mice, stitched mousepads, and audio essentials ready to ship.',
+  'shop.accessories.productsHeading': 'Featured Gear',
+  'shop.accessories.productsSubtitle': 'Handpicked keyboards, mice, and desk accessories from live stock.',
+  'shop.accessories.catalogTitle': 'Accessories Catalog',
+  'shop.accessories.catalogSubtitle': 'Browse keyboards, mice, mousepads, headsets, and desk gear with live pricing and stock.',
+  'shop.accessories.emptyDesc': 'Add keyboards, mice, mousepads, or accessories from the {storeName} Admin Console to display them here.',
+  'shop.account.name': 'Account Shop',
+  'shop.account.eyebrow': 'Instant Digital Accounts & Top-Ups',
+  'shop.account.title': 'Game credits, keys & accounts delivered fast.',
+  'shop.account.subtitle': 'Valorant, MLBB, Free Fire, Steam balance, gift cards, and verified antivirus & software licenses.',
+  'shop.account.productsHeading': 'Featured Accounts & Credits',
+  'shop.account.productsSubtitle': 'Popular game top-ups, Steam balance, gift cards, and software keys.',
+  'shop.account.catalogTitle': 'Accounts & Digital Catalog',
+  'shop.account.catalogSubtitle': 'Filter Valorant, MLBB, Free Fire, Steam balance, antivirus keys, gift cards, and software.',
+  'shop.account.emptyDesc': 'Add game accounts, top-ups, gift cards, or software licenses from the {storeName} Admin Console to display them here.',
+
+  // Home page
+  'home.exploreCatalog': 'Explore Catalog',
+  'home.viewAllCatalog': 'View Full Catalog',
+  'home.viewAllCount': 'View all {count} items',
+
+  // Options page
+  'options.title': 'Options & Preferences',
+  'options.subtitle': 'Customize appearance, language, display currency, and your account session.',
+  'options.appearanceTitle': 'Appearance',
+  'options.appearanceDesc': 'Switch between crisp white studio mode and matte dark mode.',
+  'options.themeLight': 'White Theme',
+  'options.themeLightDesc': 'Bright clean surfaces for daylight browsing.',
+  'options.themeDark': 'Dark Theme',
+  'options.themeDarkDesc': 'Deep charcoal canvas that reduces glare.',
+  'options.languageTitle': 'Language',
+  'options.languageDesc': 'Choose your preferred interface language.',
+  'options.langEnDesc': 'English interface and labels.',
+  'options.langKmDesc': 'Khmer interface (ភាសាខ្មែរ).',
+  'options.currencyTitle': 'Display Currency',
+  'options.currencyDesc': 'Current live rate: 1 USD = {rate} ៛.',
+  'options.shopModeTitle': 'Active Store Style',
+  'options.shopModeStaffHint': 'You can switch between Accessories Shop and Account Shop in the Admin Console.',
+  'options.shopModeGuestHint': 'Configured by the store administrator.',
+  'options.manageInAdmin': 'Change in Admin',
+  'options.accountTitle': 'Account & Session',
+  'options.signedInAs': 'Signed in as {name} ({email})',
+  'options.notSignedIn': 'Not signed in. Log in to save orders and track purchases easily.',
+  'options.supportTitle': 'Direct Support Desk',
+  'options.activeBadge': 'Active',
 
   // Hero defaults
   'hero.eyebrow': 'Phnom Penh Workstation & Component Supply',
@@ -50,12 +102,12 @@ const EN = {
   'hero.ctaCompat': 'Build Compatibility Check',
 
   // Categories section
-  'categories.heading': 'Browse by Component',
-  'categories.count': '{count} hardware categories',
-  'categories.all': 'All Components',
+  'categories.heading': 'Browse by Category',
+  'categories.count': '{count} categories',
+  'categories.all': 'All Categories',
 
   // Catalog toolbar & filters
-  'tab.all': 'All Hardware',
+  'tab.all': 'All Products',
   'tab.featured': 'Featured',
   'tab.latest': 'Latest',
   'tab.bestSelling': 'Best-Selling',
@@ -74,7 +126,7 @@ const EN = {
   'catalog.emptyTitle': 'No products in catalog yet',
   'catalog.emptyDesc':
     'Products added from the {storeName} Admin Console will appear here in real time. Contact us directly on Telegram or phone for custom workstation quotes.',
-  'catalog.noMatchTitle': 'No hardware matches your current filters',
+  'catalog.noMatchTitle': 'No products match your current filters',
   'catalog.noMatchDesc': 'Try clearing search terms or switching back to all categories.',
   'product.inStock': '{count} in stock',
   'product.outOfStock': 'Out of stock',
@@ -103,9 +155,9 @@ const EN = {
   'track.checkStatus': 'Check Status',
   'track.status': 'Status: {status}',
   'track.customerTotal': 'Customer: {name} · Total:',
-  'desk.title': 'Direct Hardware Desk',
-  'desk.desc': 'Need custom workstation quotes, bulk B2B pricing, or immediate Telegram pickup confirmation?',
-  'desk.telegramHint': 'Fast hardware & stock desk',
+  'desk.title': 'Direct Support Desk',
+  'desk.desc': 'Need stock confirmation, bulk pricing, or instant Telegram order support?',
+  'desk.telegramHint': 'Fast support & stock desk',
 
   // Footer
   'footer.rights': '© {year} {storeName}. All prices synced in USD & KHR (1 USD = {rate} ៛).',
@@ -263,9 +315,11 @@ const KM: Record<TranslationKey, string> = {
   'common.or': 'ឬ',
 
   // Navigation & Header
+  'nav.home': 'ទំព័រដើម',
   'nav.catalog': 'ផលិតផល',
   'nav.categories': 'ប្រភេទទំនិញ',
   'nav.trackOrder': 'តាមដានការបញ្ជាទិញ',
+  'nav.options': 'ការកំណត់',
   'nav.adminPortal': 'ផ្ទាំងគ្រប់គ្រង',
   'nav.login': 'ចូលគណនី',
   'nav.logout': 'ចាកចេញ',
@@ -273,6 +327,56 @@ const KM: Record<TranslationKey, string> = {
   'nav.cart': 'កន្ត្រក ({count})',
   'nav.openMenu': 'បើកម៉ឺនុយ',
   'nav.closeMenu': 'បិទម៉ឺនុយ',
+
+  // Shop Modes (Accessories Shop vs Account Shop)
+  'shop.accessories.name': 'ហាងគ្រឿងបន្លាស់',
+  'shop.accessories.eyebrow': 'គ្រឿងបន្លាស់កុំព្យូទ័រ និងឧបករណ៍លេងហ្គេម',
+  'shop.accessories.title': 'ឧបករណ៍គុណភាពខ្ពស់\u200bសម្រាប់ការងារ និងការលេងហ្គេម។',
+  'shop.accessories.subtitle': 'ក្ដារចុច Mechanical, កណ្ដុរឥតខ្សែ, បន្ទះកណ្ដុរ និង\u200bកាស\u200bគុណភាពខ្ពស់ មានក្នុងស្តុកស្រាប់។',
+  'shop.accessories.productsHeading': 'ផលិតផលពេញនិយម',
+  'shop.accessories.productsSubtitle': 'ក្ដារចុច កណ្ដុរ និងឧបករណ៍លើតុដែលជ្រើសរើសពិសេសពីស្តុកផ្ទាល់។',
+  'shop.accessories.catalogTitle': 'បញ្ជីគ្រឿងបន្លាស់',
+  'shop.accessories.catalogSubtitle': 'ស្វែងរកក្ដារចុច កណ្ដុរ បន្ទះកណ្ដុរ កាស និងគ្រឿងបន្លាស់ផ្សេងៗ។',
+  'shop.accessories.emptyDesc': 'សូមបន្ថែមក្ដារចុច កណ្ដុរ បន្ទះកណ្ដុរ ឬគ្រឿងបន្លាស់ពីផ្ទាំងគ្រប់គ្រង {storeName} ដើម្បីបង្ហាញនៅទីនេះ។',
+  'shop.account.name': 'ហាងគណនី និងកាតហ្គេម',
+  'shop.account.eyebrow': 'គណនីហ្គេម កាតកូដ និងកម្មវិធីភ្លាមៗ',
+  'shop.account.title': 'គណនីហ្គេម កាតកូដ និងកម្មវិធី\u200bផ្ញើជូនរហ័ស។',
+  'shop.account.subtitle': 'Valorant, MLBB, Free Fire, Steam balance, Gift Card, Antivirus និង\u200bកម្មវិធី\u200bមានការធានា។',
+  'shop.account.productsHeading': 'គណនី និងសេវាកម្មពេញនិយម',
+  'shop.account.productsSubtitle': 'បញ្ចូលហ្គេម Steam balance, Gift Card និង License កម្មវិធី។',
+  'shop.account.catalogTitle': 'បញ្ជីគណនី និងកាតឌីជីថល',
+  'shop.account.catalogSubtitle': 'ស្វែងរក Valorant, MLBB, Free Fire, Steam balance, Antivirus, Gift Card និងកម្មវិធី។',
+  'shop.account.emptyDesc': 'សូមបន្ថែមគណនីហ្គេម Gift Card ឬ License កម្មវិធីពីផ្ទាំងគ្រប់គ្រង {storeName} ដើម្បីបង្ហាញនៅទីនេះ។',
+
+  // Home page
+  'home.exploreCatalog': 'មើលបញ្ជីផលិតផល',
+  'home.viewAllCatalog': 'មើលផលិតផលទាំងអស់',
+  'home.viewAllCount': 'មើលទាំងអស់ ({count})',
+
+  // Options page
+  'options.title': 'ការកំណត់ និងជម្រើស',
+  'options.subtitle': 'កំណត់ពណ៌ផ្ទៃ ភាសា រូបិយប័ណ្ណ និងគណនីរបស់អ្នក។',
+  'options.appearanceTitle': 'រូបរាងផ្ទៃ',
+  'options.appearanceDesc': 'ប្តូររវាងផ្ទៃសភ្លឺ និងផ្ទៃងងឹត។',
+  'options.themeLight': 'ផ្ទៃស',
+  'options.themeLightDesc': 'ផ្ទៃភ្លឺស្អាត ស្រួលមើលពេលថ្ងៃ។',
+  'options.themeDark': 'ផ្ទៃងងឹត',
+  'options.themeDarkDesc': 'ផ្ទៃងងឹតកាត់បន្ថយពន្លឺចាំងភ្នែក។',
+  'options.languageTitle': 'ភាសា',
+  'options.languageDesc': 'ជ្រើសរើសភាសាសម្រាប់គេហទំព័រ។',
+  'options.langEnDesc': 'ភាសាអង់គ្លេស (English)។',
+  'options.langKmDesc': 'ភាសាខ្មែរ។',
+  'options.currencyTitle': 'រូបិយប័ណ្ណបង្ហាញ',
+  'options.currencyDesc': 'អត្រាប្តូរប្រាក់បច្ចុប្បន្ន៖ 1 USD = {rate} ៛។',
+  'options.shopModeTitle': 'ប្រភេទហាងបច្ចុប្បន្ន',
+  'options.shopModeStaffHint': 'អ្នកអាចប្តូររវាង ហាងគ្រឿងបន្លាស់ និង ហាងគណនី នៅក្នុងផ្ទាំងគ្រប់គ្រង។',
+  'options.shopModeGuestHint': 'កំណត់ដោយអ្នកគ្រប់គ្រងហាង។',
+  'options.manageInAdmin': 'ប្តូរនៅផ្ទាំងគ្រប់គ្រង',
+  'options.accountTitle': 'គណនីរបស់អ្នក',
+  'options.signedInAs': 'បានចូលជា {name} ({email})',
+  'options.notSignedIn': 'មិនទាន់ចូលគណនីទេ។ សូមចូលគណនីដើម្បីបញ្ជាទិញបានងាយស្រួល។',
+  'options.supportTitle': 'ទំនាក់ទំនងផ្នែកជំនួយ',
+  'options.activeBadge': 'កំពុងប្រើ',
 
   // Hero defaults
   'hero.eyebrow': 'ផ្គត់ផ្គង់កុំព្យូទ័រ និងគ្រឿងបន្លាស់នៅភ្នំពេញ',
@@ -282,7 +386,7 @@ const KM: Record<TranslationKey, string> = {
   'hero.ctaCompat': 'ពិនិត្យភាពត្រូវគ្នានៃគ្រឿង',
 
   // Categories section
-  'categories.heading': 'រុករកតាមប្រភេទគ្រឿងបន្លាស់',
+  'categories.heading': 'រុករកតាមប្រភេទទំនិញ',
   'categories.count': '{count} ប្រភេទផលិតផល',
   'categories.all': 'ទាំងអស់',
 
@@ -335,8 +439,8 @@ const KM: Record<TranslationKey, string> = {
   'track.checkStatus': 'ពិនិត្យស្ថានភាព',
   'track.status': 'ស្ថានភាព៖ {status}',
   'track.customerTotal': 'អតិថិជន៖ {name} · សរុប៖',
-  'desk.title': 'ទំនាក់ទំនងផ្នែកលក់ផ្ទាល់',
-  'desk.desc': 'ត្រូវការតម្លៃកុំព្យូទ័រ Workstation ទិញបោះដុំ ឬបញ្ជាក់ការមកយកតាម Telegram ភ្លាមៗ?',
+  'desk.title': 'ទំនាក់ទំនងផ្នែកជំនួយផ្ទាល់',
+  'desk.desc': 'ត្រូវការពិនិត្យស្តុក តម្លៃបោះដុំ ឬបញ្ជាក់ការបញ្ជាទិញតាម Telegram ភ្លាមៗ?',
   'desk.telegramHint': 'ផ្នែកប្រឹក្សា និងពិនិត្យស្តុករហ័ស',
 
   // Footer
